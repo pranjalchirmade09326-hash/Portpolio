@@ -1,0 +1,40 @@
+{
+  "name": "Pranjal Chirmade",
+  "title": "Full-Stack Software Developer & AI Solutions",
+  "email": "pranjalchirmade09326@gmail.com",
+  "phone": "+91-9270756299",
+  "location": "Pune, Maharashtra, India",
+  "github": "https://github.com/pranjalchirmade09326-hash",
+  "linkedin": "https://www.linkedin.com/in/pranjal-chirmade/",
+  "skills": {
+    "languages": ["Java", "JavaScript (ES6+)", "TypeScript", "Python", "C/C++", "SQL", "HTML5/CSS3"],
+    "frontend": ["React.js", "Next.js", "Redux Toolkit", "Tailwind CSS", "Vite", "Responsive Design", "Glassmorphism"],
+    "backend": ["Node.js", "Express.js", "Java Spring Boot", "RESTful APIs", "Microservices", "Hibernate/JPA"],
+    "databases": ["MySQL", "PostgreSQL", "MongoDB", "Redis", "ACID Transactions", "Schema Design"],
+    "devops": ["Docker", "Git", "GitHub Actions", "AWS Basics", "Linux/Bash", "Postman", "Vercel"],
+    "aiml": ["Python", "Scikit-Learn", "Pandas", "NumPy", "Predictive Risk Modeling", "Health Data Analytics"],
+    "security": ["JWT Authentication", "Role-Based Access Control (RBAC)", "Bcrypt Hashing", "OAuth 2.0 Basics"]
+  },
+  "experience": {
+    "role": "Software Engineer Intern (AI/ML)",
+    "company": "Good Health 24/7 (KinGuard)",
+    "period": "Aug 2026 - Present",
+    "reporting": "Dr. Kalyan Kalwa",
+    "mode": "Remote"
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Engineering (B.E.)",
+      "field": "Computer Science and Engineering",
+      "institution": "North Maharashtra University (NMU), Jalgaon",
+      "period": "2019 - 2023",
+      "cgpa": "8.90 / 10"
+    },
+    {
+      "degree": "PG Diploma in Mobile Computing",
+      "field": "Advanced Computing & Mobile Systems",
+      "institution": "Centre for Development of Advanced Computing (CDAC)",
+      "period": "Post Graduate"
+    }
+  ]
+}

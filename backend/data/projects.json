@@ -1,0 +1,62 @@
+[
+  {
+    "id": "sevahealth",
+    "title": "SevaHealth AI",
+    "category": "aiml",
+    "type": "AI-Native Healthcare",
+    "tagline": "Preventive Healthcare & NCD Early-Warning Platform",
+    "description": "An AI-assisted preventive healthcare platform built to detect early Non-Communicable Disease (NCD) risks, explain contributing risk factors, and empower citizens and clinicians with actionable care planning.",
+    "githubUrl": "https://github.com/pranjalchirmade09326-hash/SevaHealthAI",
+    "features": [
+      "Integrated NCD screening and early health warning assessment",
+      "Role-tailored dashboards for citizens, clinicians, and health administrators",
+      "Explainable AI risk factor breakdowns with personalized lifestyle care plans"
+    ],
+    "techStack": ["Python", "AI/ML", "Predictive Models", "REST APIs", "Preventive Healthcare"]
+  },
+  {
+    "id": "jobconnect",
+    "title": "JobConnect Portal",
+    "category": "fullstack",
+    "type": "Full-Stack Web App",
+    "tagline": "Role-Based Hiring & Career Application Platform",
+    "description": "A comprehensive hiring portal connecting job seekers, employers, and administrators. Engineered with modular REST APIs, secure JWT authentication, and interactive applicant tracking.",
+    "githubUrl": "https://github.com/pranjalchirmade09326-hash/Jobconnect",
+    "features": [
+      "Multi-tier Role-Based Access Control (Job Seeker, Employer, Admin)",
+      "Dynamic job posting, resume submissions, and applicant status pipelines",
+      "Real-time keyword search, salary filters, and location indexing"
+    ],
+    "techStack": ["React.js", "Node.js", "Express.js", "MySQL", "JWT", "CRUD"]
+  },
+  {
+    "id": "carcare",
+    "title": "CarCare Station Manager",
+    "category": "systems",
+    "type": "Enterprise Service Management",
+    "tagline": "Automated Vehicle Booking & Live Status Tracking",
+    "description": "An end-to-end management platform designed for automotive service centers. Streamlines appointment scheduling, mechanic bay allocation, live vehicle maintenance status, and payment tracking.",
+    "githubUrl": "https://github.com/pranjalchirmade09326-hash/Carservicestation",
+    "features": [
+      "Vehicle intake, job card creation, and stage-by-stage service tracking",
+      "3-Tier authorization (Vehicle Owner, Service Admin, Super Admin)",
+      "Automated notification alerts, invoice generation & payment integration"
+    ],
+    "techStack": ["React.js", "Node.js", "Express.js", "MySQL", "JWT", "Payments"]
+  },
+  {
+    "id": "shopease",
+    "title": "Shopease E-Commerce",
+    "category": "fullstack",
+    "type": "Full-Stack E-Commerce",
+    "tagline": "High-Performance Decoupled Online Store",
+    "description": "A scalable online retail platform with a decoupled React SPA frontend and an Express.js API backend. Implements ACID transactional stock handling, shopping cart state, and order lifecycle management.",
+    "githubUrl": "https://github.com/pranjalchirmade09326-hash/Shopease",
+    "features": [
+      "Dynamic product catalog with category sorting & inventory counts",
+      "Secure authentication with bcrypt password hashing & JWT tokens",
+      "Cart management, order histories, checkout flow & payment gateway integration"
+    ],
+    "techStack": ["React.js", "Node.js", "Express.js", "MySQL", "Bcrypt", "JWT"]
+  }
+]
