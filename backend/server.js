@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
+const fs = require('fs');
 const dotenv = require('dotenv');
 
 dotenv.config();
@@ -13,8 +14,9 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Serve frontend static files if accessed directly
-const frontendPath = path.join(__dirname, '../frontend');
+// Serve frontend static files if accessed directly (prefer compiled production dist if available)
+const frontendDistPath = path.join(__dirname, '../frontend/dist');
+const frontendPath = fs.existsSync(frontendDistPath) ? frontendDistPath : path.join(__dirname, '../frontend');
 app.use(express.static(frontendPath));
 
 // API Routes
