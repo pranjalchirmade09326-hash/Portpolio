@@ -1,47 +1,82 @@
 import React from 'react';
 
 export default function Hero({ profile, stats }) {
+  const getStatIcon = (index) => {
+    switch (index) {
+      case 0: return 'fas fa-code-branch';
+      case 1: return 'fas fa-graduation-cap';
+      case 2: return 'fas fa-microchip';
+      case 3: return 'fas fa-brain';
+      default: return 'fas fa-check-circle';
+    }
+  };
+
   return (
     <section className="hero-section" id="hero">
       <div className="hero-container">
+        {/* Availability Badge */}
         <div className="hero-badge-wrapper">
           <span className="pulse-indicator"></span>
           <span className="hero-status-pill">Available for Full-Time Software Developer Roles</span>
         </div>
 
+        {/* Headings */}
         <div className="hero-headings">
-          <h2 className="hero-subhead">{profile.role}</h2>
+          <p className="hero-subhead">{profile.role}</p>
           <h1 className="hero-title">
-            I ENGINEER SCALABLE FULL-STACK &amp; AI PLATFORMS. JOIN ME IN SOLVING HIGH-IMPACT REAL-WORLD PROBLEMS.
+            Engineering <span className="gradient-text">Scalable Systems</span> <br />
+            &amp; Intelligent <span className="gradient-text-alt">AI Platforms.</span>
           </h1>
           <p className="hero-description">
-            <strong>Pranjal</strong> is a dedicated Full-Stack Software Developer &amp; AI/ML Intern at KinGuard (Good Health 24/7) with a Bachelor of Engineering in Computer Science (<strong>8.90 / 10 CGPA</strong>, First Class with Distinction) and a PG Diploma in Mobile Computing from <strong>CDAC</strong>. Specializing in high-performance web systems, decoupled React architectures, secure JWT authentication, and resilient relational database management.
+            Hi, I'm <strong>Pranjal Chirmade</strong> — a software engineer &amp; AI/ML intern at KinGuard (Good Health 24/7). Holding a B.E. in Computer Science (<strong>8.90 CGPA Distinction</strong>) and a PG Diploma from <strong>CDAC</strong>, I build resilient full-stack web architectures, decoupled React interfaces, secure REST APIs, and production-ready machine learning solutions.
           </p>
         </div>
 
+        {/* Unified CTA Button Row */}
         <div className="hero-cta-group">
-          <a href="#story" className="btn-dive-deeper">
-            <span>Dive Deeper</span>
+          <a href="#projects" className="btn-cta btn-cta-primary">
+            <span>Explore Projects</span>
             <i className="fas fa-arrow-down"></i>
           </a>
-          <a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer" className="btn-linkedin" title="Connect on LinkedIn">
+          <a 
+            href={profile.resumePath} 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="btn-cta btn-cta-secondary" 
+            title="Inspect Verified Resume Snapshot"
+          >
+            <i className="fas fa-file-pdf"></i>
+            <span>View Resume</span>
+          </a>
+          <a 
+            href={profile.linkedinUrl} 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="btn-cta btn-cta-social" 
+            title="Connect on LinkedIn"
+          >
             <i className="fab fa-linkedin-in"></i>
             <span>LinkedIn</span>
           </a>
-          <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer" className="btn-github" title="View GitHub Repositories">
+          <a 
+            href={profile.githubUrl} 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="btn-cta btn-cta-social" 
+            title="Explore GitHub Repositories"
+          >
             <i className="fab fa-github"></i>
             <span>GitHub</span>
           </a>
-          <a href={profile.resumePath} target="_blank" rel="noopener noreferrer" className="btn-secondary" title="View Verified Resume">
-            <i className="fas fa-file-alt"></i>
-            <span>Resume</span>
-          </a>
         </div>
 
-        {/* Quick Stats Strip */}
+        {/* Quick Stats Grid */}
         <div className="hero-stats-grid">
           {stats.map((s, index) => (
             <div className="stat-card" key={index}>
+              <div className="stat-icon-wrapper">
+                <i className={getStatIcon(index)}></i>
+              </div>
               <div className="stat-number">{s.number}</div>
               <div className="stat-label">{s.label}</div>
             </div>
