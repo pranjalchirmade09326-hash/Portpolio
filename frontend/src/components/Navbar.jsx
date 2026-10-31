@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 
-export default function Navbar({ profile }) {
+export default function Navbar({ profile, theme, toggleTheme }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -32,6 +32,14 @@ export default function Navbar({ profile }) {
         </nav>
 
         <div className="nav-actions">
+          <button 
+            className="btn-theme-toggle" 
+            onClick={toggleTheme} 
+            title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            aria-label="Toggle color theme"
+          >
+            <i className={theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon'}></i>
+          </button>
           <a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer" className="nav-icon-link nav-linkedin" title="LinkedIn Profile">
             <i className="fab fa-linkedin-in"></i>
           </a>

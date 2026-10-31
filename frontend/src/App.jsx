@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import FloatingDock from './components/FloatingDock';
 import Hero from './components/Hero';
@@ -16,6 +16,19 @@ import { portfolioData } from './data/portfolioData';
 export default function App() {
   const { profile, stats, experience, projects, education } = portfolioData;
 
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem('theme') || 'dark';
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(prev => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
   return (
     <div className="portfolio-app">
       {/* Background Ambience & Glowing Orbs */}
@@ -27,7 +40,7 @@ export default function App() {
       </div>
 
       <FloatingDock profile={profile} />
-      <Navbar profile={profile} />
+      <Navbar profile={profile} theme={theme} toggleTheme={toggleTheme} />
       <Hero profile={profile} stats={stats} />
       <Marquee />
       <MyStory profile={profile} />
