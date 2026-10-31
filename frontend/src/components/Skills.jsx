@@ -21,7 +21,8 @@ const skillCategories = [
     icon: "fas fa-laptop-code",
     skills: [
       { name: "React.js (Hooks, Context)", icon: "fab fa-react", highlight: true },
-      { name: "Next.js (SSR / SSG)", icon: "fas fa-layer-group", highlight: true },
+      { name: "Next.js (SSR / SSG / App Router)", icon: "fas fa-layer-group", highlight: true },
+      { name: "React Native & Expo (Mobile Apps)", icon: "fas fa-mobile-alt", highlight: true },
       { name: "Redux Toolkit", icon: "fas fa-cubes", highlight: false },
       { name: "Tailwind CSS", icon: "fas fa-wind", highlight: true },
       { name: "CSS3 & Glassmorphism", icon: "fab fa-css3-alt", highlight: false },
@@ -36,8 +37,9 @@ const skillCategories = [
     skills: [
       { name: "Node.js (Async Event-Loop)", icon: "fab fa-node-js", highlight: true },
       { name: "Express.js REST Framework", icon: "fas fa-route", highlight: true },
+      { name: "FastAPI (Python Async Microservices)", icon: "fas fa-bolt", highlight: true },
       { name: "Spring Boot (MVC, Security)", icon: "fas fa-leaf", highlight: true },
-      { name: "RESTful API Design", icon: "fas fa-network-wired", highlight: true },
+      { name: "RESTful API Design & OpenAPI", icon: "fas fa-network-wired", highlight: true },
       { name: "Microservices Architecture", icon: "fas fa-network-wired", highlight: false },
       { name: "Hibernate / Spring Data JPA", icon: "fas fa-database", highlight: false }
     ]
@@ -76,6 +78,7 @@ const skillCategories = [
       { name: "Machine Learning in Python", icon: "fab fa-python", highlight: true },
       { name: "Scikit-Learn Framework", icon: "fas fa-cogs", highlight: true },
       { name: "Pandas & NumPy", icon: "fas fa-table", highlight: false },
+      { name: "HL7 FHIR R4 Healthcare Standards", icon: "fas fa-hospital", highlight: true },
       { name: "Early Disease Predictive Modeling", icon: "fas fa-heartbeat", highlight: false },
       { name: "Feature Engineering & Preprocessing", icon: "fas fa-filter", highlight: false }
     ]

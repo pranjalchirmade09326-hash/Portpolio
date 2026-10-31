@@ -1,36 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="100%" height="100%">
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#050b14"/>
-      <stop offset="100%" stop-color="#0c172a"/>
+    <linearGradient id="pcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#2563eb"/>
     </linearGradient>
-    <linearGradient id="cyanBlue" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00e1d9"/>
-      <stop offset="100%" stop-color="#0080ff"/>
-    </linearGradient>
-    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00e1d9"/>
-      <stop offset="100%" stop-color="#0066ff"/>
-    </linearGradient>
-    <filter id="glowEffect" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="3" result="blur"/>
-      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-    </filter>
   </defs>
 
-  <!-- Modern Rounded Squircle Container -->
-  <rect x="6" y="6" width="116" height="116" rx="30" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="5"/>
+  <!-- Modern Rounded Squircle Container matching Navbar Brand Badge -->
+  <rect x="4" y="4" width="120" height="120" rx="32" fill="url(#pcGrad)"/>
 
-  <!-- Left Code Bracket < -->
-  <path d="M 40 44 L 24 64 L 40 84" fill="none" stroke="url(#cyanBlue)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-
-  <!-- Center Stylized 'P' Monogram -->
-  <rect x="52" y="44" width="8" height="40" rx="4" fill="#ffffff"/>
-  <path d="M 54 44 H 68 C 76.5 44 82 49.5 82 56.5 C 82 63.5 76.5 69 68 69 H 54" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-
-  <!-- Right Code Bracket > -->
-  <path d="M 88 44 L 104 64 L 88 84" fill="none" stroke="url(#cyanBlue)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-
-  <!-- Active Status / Developer Pulse Indicator -->
-  <circle cx="98" cy="28" r="5.5" fill="#00e1d9" filter="url(#glowEffect)"/>
+  <!-- Bold Crisp White 'PC' Monogram -->
+  <text 
+    x="64" 
+    y="66" 
+    font-family="-apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', 'Outfit', 'Segoe UI', Roboto, sans-serif" 
+    font-size="58" 
+    font-weight="900" 
+    letter-spacing="-1" 
+    fill="#ffffff" 
+    text-anchor="middle" 
+    dominant-baseline="central"
+  >PC</text>
 </svg>

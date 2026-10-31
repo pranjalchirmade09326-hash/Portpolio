@@ -5,7 +5,7 @@ export default function Experience({ experience }) {
     <section className="experience-section" id="experience">
       <div className="section-container">
         <div className="section-header">
-          <span className="section-subtitle">SPEAKING &amp; INDUSTRY IMPACT</span>
+          <span className="section-subtitle">WORK EXPERIENCE</span>
           <h2 className="section-title">Industry Experience &amp; Engagements</h2>
           <div className="title-underline"></div>
         </div>
