@@ -22,17 +22,25 @@ export default function Hero({ profile, stats }) {
 
         {/* Headings */}
         <div className="hero-headings">
-          <p className="hero-subhead">{profile.role}</p>
-          <h1 className="hero-title">
-            Engineering <span className="gradient-text">Scalable Systems</span> <br />
-            &amp; Intelligent <span className="gradient-text-alt">AI Platforms.</span>
-          </h1>
-          <p className="hero-description">
-            Hi, I'm <strong>Pranjal Chirmade</strong> — a software engineer &amp; AI/ML intern at KinGuard (Good Health 24/7). Holding a B.E. in Computer Science (<strong>8.90 CGPA Distinction</strong>) and a PG Diploma from <strong>CDAC</strong>, I build resilient full-stack web architectures, decoupled React interfaces, secure REST APIs, and production-ready machine learning solutions.
+          <p className="hero-subhead">
+            {profile.role}
           </p>
+          <h1 className="hero-title">
+            Architecting Scalable <span className="gradient-text">Full-Stack Systems</span> &amp;{' '}
+            <span className="gradient-text-alt">AI/ML Solutions</span>
+          </h1>
         </div>
 
-        {/* Unified CTA Button Row */}
+        {/* Quick Tech Highlights Chips */}
+        <div className="hero-tech-chips">
+          <span className="tech-chip"><i className="fab fa-react"></i> React / Next.js</span>
+          <span className="tech-chip"><i className="fab fa-java"></i> Java / Spring Boot</span>
+          <span className="tech-chip"><i className="fab fa-node-js"></i> Node / Express</span>
+          <span className="tech-chip"><i className="fas fa-brain"></i> Python AI/ML</span>
+          <span className="tech-chip"><i className="fas fa-database"></i> MySQL / PostgreSQL</span>
+        </div>
+
+        {/* Hero CTAs */}
         <div className="hero-cta-group">
           <a href="#projects" className="btn-cta btn-cta-primary">
             <span>Explore Projects</span>

@@ -26,7 +26,6 @@ export default function Navbar({ profile, theme, toggleTheme }) {
           <a href="#experience" className="nav-item" onClick={() => setMobileOpen(false)}>Experience</a>
           <a href="#projects" className="nav-item" onClick={() => setMobileOpen(false)}>Projects</a>
           <a href="#skills" className="nav-item" onClick={() => setMobileOpen(false)}>Skills</a>
-          <a href="#terminal" className="nav-item" onClick={() => setMobileOpen(false)}>Terminal</a>
           <a href="#education" className="nav-item" onClick={() => setMobileOpen(false)}>Education</a>
           <a href="#contact" className="nav-item" onClick={() => setMobileOpen(false)}>Contact</a>
         </nav>

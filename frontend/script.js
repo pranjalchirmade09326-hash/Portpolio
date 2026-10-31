@@ -235,20 +235,40 @@ function initTerminal() {
   - <span class="term-yellow">AI/ML</span>: Machine Learning, Scikit-Learn, Pandas, Health Risk Prediction
   - <span class="term-yellow">Security</span>: JWT, Role-Based Access Control (RBAC), Bcrypt Hashing`,
 
-    projects: `<span class="term-cyan">=== Featured Software Repositories ===</span>
-  1. <span class="term-yellow">SevaHealth AI</span> [Python & AI/ML]
-     Preventive Healthcare & NCD Early-Warning Platform.
+    projects: `<span class="term-cyan">=== Featured Software Repositories (Public &amp; Private) ===</span>
+  1. <span class="term-yellow">DrGodly Telemedicine &amp; Clinical OS</span> [Next.js 16, React 19, FastAPI, HL7 FHIR R4, LiveKit] (🔒 Private)
+     Ambient AI SOAP drafting, real-time CDS probabilities &amp; MCI tamper-evident QR e-prescriptions.
+     URL: <a href="https://github.com/pranjalchirmade09326-hash/DrGodly" target="_blank" class="term-cyan">github.com/pranjalchirmade09326-hash/DrGodly</a>
+
+  2. <span class="term-yellow">KinGuardian Mobile &amp; Cloud</span> [React Native, Expo, FastAPI, PostgreSQL, Docker] (🔒 Private)
+     Internship flagship preventive health &amp; family monitoring platform @ Good Health 24/7.
+     URL: <a href="https://github.com/pranjalchirmade09326-hash/Kinguardian1" target="_blank" class="term-cyan">github.com/pranjalchirmade09326-hash/Kinguardian1</a>
+
+  3. <span class="term-yellow">Mindspace FHIR Healthcare Monorepo</span> [Next.js 16, FastAPI, FHIR R4, FastMCP, Redis] (🌐 Public)
+     Standardized HL7 FHIR clinical backend with FastMCP server exposing tools directly to AI agents.
+     URL: <a href="https://github.com/pranjalchirmade09326-hash/Mindspace" target="_blank" class="term-cyan">github.com/pranjalchirmade09326-hash/Mindspace</a>
+
+  4. <span class="term-yellow">DrGodly Pharmacy Assist</span> [React Native, Expo, TypeScript, Voice AI, CDSCO 2026] (🔒 Private)
+     AI-powered clinical counter triage, multilingual Voice SBAR notes &amp; 8 red-flag triage.
+     URL: <a href="https://github.com/pranjalchirmade09326-hash/Pharmacy-App-for-DrGodly" target="_blank" class="term-cyan">github.com/pranjalchirmade09326-hash/Pharmacy-App-for-DrGodly</a>
+
+  5. <span class="term-yellow">SteadyAI Platform Monorepo</span> [Next.js 15, Kotlin/Compose, React Native, Airflow, Fastify] (🌐 Public)
+     Multi-client health &amp; wellness platform with ETL data pipelines &amp; Python multi-agent system.
+     URL: <a href="https://github.com/pranjalchirmade09326-hash/SteadyAI" target="_blank" class="term-cyan">github.com/pranjalchirmade09326-hash/SteadyAI</a>
+
+  6. <span class="term-yellow">SevaHealth AI</span> [Python &amp; AI/ML] (🌐 Public)
+     Preventive Healthcare &amp; NCD Early-Warning Platform.
      URL: <a href="https://github.com/pranjalchirmade09326-hash/SevaHealthAI" target="_blank" class="term-cyan">github.com/pranjalchirmade09326-hash/SevaHealthAI</a>
 
-  2. <span class="term-yellow">JobConnect Portal</span> [React, Node, Express, MySQL, JWT]
+  7. <span class="term-yellow">JobConnect Portal</span> [React, Node, Express, MySQL, JWT] (🌐 Public)
      Full-stack enterprise recruitment application with 3-tier RBAC.
      URL: <a href="https://github.com/pranjalchirmade09326-hash/Jobconnect" target="_blank" class="term-cyan">github.com/pranjalchirmade09326-hash/Jobconnect</a>
 
-  3. <span class="term-yellow">CarCare Station Manager</span> [React, Express, MySQL, Payments]
+  8. <span class="term-yellow">CarCare Station Manager</span> [React, Express, MySQL, Payments] (🌐 Public)
      Automated workshop booking, vehicle tracking, and invoicing.
      URL: <a href="https://github.com/pranjalchirmade09326-hash/Carservicestation" target="_blank" class="term-cyan">github.com/pranjalchirmade09326-hash/Carservicestation</a>
 
-  4. <span class="term-yellow">Shopease E-Commerce</span> [React, Express, MySQL, Bcrypt]
+  9. <span class="term-yellow">Shopease E-Commerce</span> [React, Express, MySQL, Bcrypt] (🌐 Public)
      Decoupled online retail engine with transactional stock safety.
      URL: <a href="https://github.com/pranjalchirmade09326-hash/Shopease" target="_blank" class="term-cyan">github.com/pranjalchirmade09326-hash/Shopease</a>`,
 
@@ -265,6 +285,7 @@ function initTerminal() {
 
   2. <span class="term-yellow">PG Diploma in Mobile Computing</span>
      Centre for Development of Advanced Computing (C-DAC)
+     Result: <span class="term-green">Percentage: 69%</span>
      Focus: Advanced enterprise architectures, Spring Boot, Java, mobile & cloud systems.`,
 
     socials: `<span class="term-cyan">=== Online Profiles & Code ===</span>

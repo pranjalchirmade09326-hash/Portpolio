@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Soft Ethereal Pearl Ocean Gradient -->
+    <linearGradient id="oceanLight" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="25%" stop-color="#f0f9ff"/>
+      <stop offset="60%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+
+    <!-- Top Sunlight Caustic Rays for Light Mode -->
+    <linearGradient id="sunRayLight1" x1="0%" y1="0%" x2="40%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#0284c7" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="sunRayLight2" x1="40%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.16"/>
+      <stop offset="50%" stop-color="#0284c7" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="blurLight" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="40"/>
+    </filter>
+  </defs>
+
+  <!-- Base Clean Pearl Water Gradient -->
+  <rect width="1920" height="1080" fill="url(#oceanLight)"/>
+
+  <!-- Light Mode Sun Rays -->
+  <g filter="url(#blurLight)" opacity="0.8">
+    <polygon points="350,0 580,0 950,1080 620,1080" fill="url(#sunRayLight1)"/>
+    <polygon points="850,0 1120,0 1520,1080 1150,1080" fill="url(#sunRayLight2)"/>
+    <polygon points="1350,0 1620,0 1920,950 1600,1080" fill="url(#sunRayLight1)"/>
+  </g>
+
+  <!-- Soft Water Caustic Ribbons -->
+  <g opacity="0.25" stroke="#38bdf8" stroke-width="1.5" fill="none">
+    <path d="M 0 50 Q 350 110 700 45 T 1400 60 T 1920 40"/>
+    <path d="M 0 120 Q 450 170 900 100 T 1700 130 T 1920 105"/>
+    <path d="M 0 200 Q 400 250 850 180 T 1650 210 T 1920 185"/>
+  </g>
+</svg>

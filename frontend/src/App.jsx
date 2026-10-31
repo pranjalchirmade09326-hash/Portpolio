@@ -7,7 +7,6 @@ import MyStory from './components/MyStory';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
 import Skills from './components/Skills';
-import Terminal from './components/Terminal';
 import Education from './components/Education';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -31,8 +30,9 @@ export default function App() {
 
   return (
     <div className="portfolio-app">
-      {/* Background Ambience & Glowing Orbs */}
-      <div className="ocean-ambient-bg">
+      {/* Background Ambience & Photographic Developer Workspace Canvas */}
+      <div className="dev-ambient-bg">
+        <div className="dev-workspace-backdrop"></div>
         <div className="glow-orb orb-1"></div>
         <div className="glow-orb orb-2"></div>
         <div className="glow-orb orb-3"></div>
@@ -46,7 +46,6 @@ export default function App() {
       <Experience experience={experience} />
       <Projects projects={projects} />
       <Skills />
-      <Terminal />
       <Education education={education} />
       <Contact profile={profile} />
       <Footer profile={profile} />

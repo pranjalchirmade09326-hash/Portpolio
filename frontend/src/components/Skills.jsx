@@ -4,7 +4,7 @@ const skillCategories = [
   {
     id: "languages",
     title: "Programming Languages",
-    icon: "fas fa-terminal",
+    icon: "fas fa-code",
     skills: [
       { name: "Java (Core, OOP, Multithreading)", icon: "fab fa-java", highlight: true },
       { name: "JavaScript (ES6+)", icon: "fab fa-js", highlight: true },

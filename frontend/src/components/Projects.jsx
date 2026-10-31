@@ -5,14 +5,28 @@ export default function Projects({ projects }) {
   const [filter, setFilter] = useState('all');
   const [activeProject, setActiveProject] = useState(null);
 
-  const filteredProjects = filter === 'all' 
-    ? projects 
-    : projects.filter(p => p.category === filter);
+  const filterCounts = {
+    all: projects.length,
+    aiml: projects.filter(p => p.category === 'aiml' || p.tags?.includes('aiml')).length,
+    fullstack: projects.filter(p => p.category === 'fullstack' || p.category === 'systems').length,
+    mobile: projects.filter(p => p.category === 'mobile' || p.techStack?.some(t => t.includes('Native') || t.includes('Kotlin') || t.includes('Expo'))).length,
+    private: projects.filter(p => p.visibility === 'private').length
+  };
+
+  const filteredProjects = projects.filter(p => {
+    if (filter === 'all') return true;
+    if (filter === 'private') return p.visibility === 'private';
+    if (filter === 'aiml') return p.category === 'aiml' || p.tags?.includes('aiml');
+    if (filter === 'fullstack') return p.category === 'fullstack' || p.category === 'systems';
+    if (filter === 'mobile') return p.category === 'mobile' || p.techStack?.some(t => t.includes('Native') || t.includes('Kotlin') || t.includes('Expo'));
+    return p.category === filter;
+  });
 
   const getBadgeClass = (category) => {
     switch (category) {
       case 'aiml': return 'healthcare-badge';
       case 'fullstack': return 'job-badge';
+      case 'mobile': return 'mobile-badge';
       case 'systems': return 'car-badge';
       default: return 'shop-badge';
     }
@@ -21,9 +35,10 @@ export default function Projects({ projects }) {
   const getIcon = (category) => {
     switch (category) {
       case 'aiml': return 'fas fa-heartbeat';
-      case 'fullstack': return 'fas fa-briefcase';
+      case 'fullstack': return 'fas fa-server';
+      case 'mobile': return 'fas fa-mobile-alt';
       case 'systems': return 'fas fa-car-side';
-      default: return 'fas fa-shopping-bag';
+      default: return 'fas fa-layer-group';
     }
   };
 
@@ -31,10 +46,12 @@ export default function Projects({ projects }) {
     <section className="projects-section" id="projects">
       <div className="section-container">
         <div className="section-header">
-          <span className="section-subtitle">MAKING WAVES</span>
-          <h2 className="section-title">Collective Impact &amp; Featured Projects</h2>
-          <p className="section-caption">Explore full-stack platforms and intelligent software engineered for tangible real-world results.</p>
-          <div class="title-underline"></div>
+          <span className="section-subtitle">ENGINEERING PORTFOLIO</span>
+          <h2 className="section-title">Production Systems, Healthcare AI &amp; Full-Stack</h2>
+          <p className="section-caption">
+            Comprehensive production repositories, research prototypes, and enterprise healthcare platforms engineered for real-world reliability.
+          </p>
+          <div className="title-underline"></div>
         </div>
 
         {/* Project Filters */}
@@ -43,25 +60,32 @@ export default function Projects({ projects }) {
             className={`filter-btn ${filter === 'all' ? 'active' : ''}`} 
             onClick={() => setFilter('all')}
           >
-            All Projects ({projects.length})
-          </button>
-          <button 
-            className={`filter-btn ${filter === 'fullstack' ? 'active' : ''}`} 
-            onClick={() => setFilter('fullstack')}
-          >
-            Full-Stack MERN
+            All Work ({filterCounts.all})
           </button>
           <button 
             className={`filter-btn ${filter === 'aiml' ? 'active' : ''}`} 
             onClick={() => setFilter('aiml')}
           >
-            AI &amp; Healthcare
+            AI &amp; Healthcare ({filterCounts.aiml})
           </button>
           <button 
-            className={`filter-btn ${filter === 'systems' ? 'active' : ''}`} 
-            onClick={() => setFilter('systems')}
+            className={`filter-btn ${filter === 'fullstack' ? 'active' : ''}`} 
+            onClick={() => setFilter('fullstack')}
           >
-            Management Systems
+            Full-Stack &amp; Cloud ({filterCounts.fullstack})
+          </button>
+          <button 
+            className={`filter-btn ${filter === 'mobile' ? 'active' : ''}`} 
+            onClick={() => setFilter('mobile')}
+          >
+            Mobile Apps ({filterCounts.mobile})
+          </button>
+          <button 
+            className={`filter-btn ${filter === 'private' ? 'active' : ''}`} 
+            onClick={() => setFilter('private')}
+          >
+            <i className="fas fa-lock" style={{ marginRight: '6px', fontSize: '0.8rem' }}></i>
+            Private Repos ({filterCounts.private})
           </button>
         </div>
 
@@ -70,23 +94,35 @@ export default function Projects({ projects }) {
           {filteredProjects.map((proj) => (
             <div className="project-card glass-card" key={proj.id}>
               <div className="project-card-header">
-                <div className={`project-icon-badge ${getBadgeClass(proj.category)}`}>
-                  <i className={getIcon(proj.category)}></i>
+                <div className="project-header-left">
+                  <div className={`project-icon-badge ${getBadgeClass(proj.category)}`}>
+                    <i className={getIcon(proj.category)}></i>
+                  </div>
+                  {proj.visibility === 'private' ? (
+                    <span className="project-visibility-badge private" title="Private Enterprise Repository">
+                      <i className="fas fa-lock"></i> Private Repo
+                    </span>
+                  ) : (
+                    <span className="project-visibility-badge public" title="Open Source Public Repository">
+                      <i className="fas fa-globe"></i> Open Source
+                    </span>
+                  )}
                 </div>
+
                 <div className="project-external-links">
                   <a 
                     href={proj.githubUrl} 
                     target="_blank" 
                     rel="noopener noreferrer" 
                     className="link-btn" 
-                    title="View Source on GitHub"
+                    title={proj.visibility === 'private' ? "Private Repository on GitHub (Collaborator access required)" : "View Source on GitHub"}
                   >
-                    <i className="fab fa-github"></i>
+                    <i className={proj.visibility === 'private' ? "fas fa-lock" : "fab fa-github"}></i>
                   </a>
                   <button 
                     className="link-btn" 
                     onClick={() => setActiveProject(proj)} 
-                    title="Detailed Architecture"
+                    title="Detailed Architecture & Specifications"
                   >
                     <i className="fas fa-expand-alt"></i>
                   </button>
@@ -120,11 +156,18 @@ export default function Projects({ projects }) {
                   href={proj.githubUrl} 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="btn-project-cta"
+                  className={`btn-project-cta ${proj.visibility === 'private' ? 'private-cta' : ''}`}
                 >
-                  <span>Inspect on GitHub</span>
-                  <i className="fas fa-external-link-alt"></i>
+                  <span>{proj.visibility === 'private' ? 'Inspect on GitHub (Private)' : 'Inspect on GitHub'}</span>
+                  <i className={proj.visibility === 'private' ? "fas fa-lock" : "fas fa-external-link-alt"}></i>
                 </a>
+                <button 
+                  className="btn-project-secondary"
+                  onClick={() => setActiveProject(proj)}
+                >
+                  <span>Architecture</span>
+                  <i className="fas fa-info-circle"></i>
+                </button>
               </div>
             </div>
           ))}

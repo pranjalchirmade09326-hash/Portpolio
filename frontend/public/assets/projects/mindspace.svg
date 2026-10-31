@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgMind" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#04121d"/>
+      <stop offset="50%" stop-color="#09253a"/>
+      <stop offset="100%" stop-color="#030d14"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <filter id="mindGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bgMind)"/>
+  
+  <g stroke="rgba(20, 184, 166, 0.06)" stroke-width="1">
+    <line x1="0" y1="90" x2="800" y2="90"/>
+    <line x1="0" y1="180" x2="800" y2="180"/>
+    <line x1="0" y1="270" x2="800" y2="270"/>
+    <line x1="0" y1="360" x2="800" y2="360"/>
+    <line x1="200" y1="0" x2="200" y2="450"/>
+    <line x1="400" y1="0" x2="400" y2="450"/>
+    <line x1="600" y1="0" x2="600" y2="450"/>
+  </g>
+
+  <circle cx="200" cy="180" r="140" fill="#14b8a6" opacity="0.12" filter="url(#mindGlow)"/>
+  <circle cx="620" cy="260" r="150" fill="#06b6d4" opacity="0.12" filter="url(#mindGlow)"/>
+
+  <!-- Main Showcase Window -->
+  <rect x="50" y="40" width="700" height="370" rx="16" fill="rgba(8, 28, 44, 0.85)" stroke="rgba(20, 184, 166, 0.25)" stroke-width="1.5"/>
+  
+  <!-- Window Header -->
+  <rect x="50" y="40" width="700" height="42" rx="16" fill="rgba(5, 18, 28, 0.95)"/>
+  <circle cx="75" cy="61" r="5" fill="#ef4444"/>
+  <circle cx="95" cy="61" r="5" fill="#f59e0b"/>
+  <circle cx="115" cy="61" r="5" fill="#10b981"/>
+  <text x="400" y="66" fill="#94a3b8" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="600" text-anchor="middle" letter-spacing="1">Mindspace · HL7 FHIR R4 Monorepo · FastMCP AI Agent Server</text>
+
+  <!-- Left: FHIR Data Architecture -->
+  <rect x="75" y="100" width="310" height="280" rx="12" fill="rgba(11, 37, 58, 0.7)" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+  <text x="100" y="130" fill="#14b8a6" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="700">HL7 FHIR R4 REST API CORE</text>
+  <rect x="100" y="150" width="260" height="45" rx="6" fill="rgba(20, 184, 166, 0.1)"/>
+  <text x="115" y="172" fill="#5eead4" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600">GET /fhir/Patient/{id}</text>
+  <text x="115" y="188" fill="#94a3b8" font-family="'Plus Jakarta Sans', sans-serif" font-size="10">FastAPI + Async SQLAlchemy 2.0</text>
+
+  <rect x="100" y="205" width="260" height="45" rx="6" fill="rgba(6, 182, 212, 0.1)"/>
+  <text x="115" y="227" fill="#67e8f9" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600">POST /fhir/Observation</text>
+  <text x="115" y="243" fill="#94a3b8" font-family="'Plus Jakarta Sans', sans-serif" font-size="10">Biomarker &amp; Vital Telemetry Ingestion</text>
+
+  <rect x="100" y="260" width="260" height="100" rx="6" fill="rgba(4, 15, 24, 0.8)"/>
+  <text x="115" y="285" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700">Dockerized Dual-DB Stack</text>
+  <text x="115" y="308" fill="#94a3b8" font-family="'Plus Jakarta Sans', sans-serif" font-size="10">● Backend: PostgreSQL 15 + Redis 6.381</text>
+  <text x="115" y="328" fill="#94a3b8" font-family="'Plus Jakarta Sans', sans-serif" font-size="10">● Frontend: PostgreSQL 16 (Next.js 16 / Prisma)</text>
+  <text x="115" y="348" fill="#38bdf8" font-family="'Plus Jakarta Sans', sans-serif" font-size="10">● LiveKit Video SFU Teleconsultation</text>
+
+  <!-- Right: FastMCP Server & AI Agent Tools -->
+  <rect x="415" y="100" width="310" height="280" rx="12" fill="rgba(11, 37, 58, 0.7)" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+  <text x="440" y="130" fill="#38bdf8" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="700">FASTMCP AI AGENT TOOLS</text>
+  
+  <rect x="440" y="150" width="260" height="60" rx="8" fill="rgba(56, 189, 248, 0.12)" stroke="rgba(56, 189, 248, 0.25)"/>
+  <text x="455" y="175" fill="#38bdf8" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700">FastMCP Healthcare Server</text>
+  <text x="455" y="195" fill="#94a3b8" font-family="'Plus Jakarta Sans', sans-serif" font-size="10">Exposes FHIR resources directly to LLMs</text>
+
+  <rect x="440" y="225" width="260" height="135" rx="8" fill="rgba(4, 15, 24, 0.8)"/>
+  <text x="455" y="250" fill="#a5b4fc" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700">AI Tool Calling Capabilities:</text>
+  <text x="455" y="275" fill="#94a3b8" font-family="'Plus Jakarta Sans', sans-serif" font-size="10">▸ `get_patient_vitals_history()`</text>
+  <text x="455" y="297" fill="#94a3b8" font-family="'Plus Jakarta Sans', sans-serif" font-size="10">▸ `lookup_clinical_contraindications()`</text>
+  <text x="455" y="319" fill="#94a3b8" font-family="'Plus Jakarta Sans', sans-serif" font-size="10">▸ `query_fhir_diagnostic_report()`</text>
+  <text x="455" y="341" fill="#10b981" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="600">✓ Token bucket rate limiting + JWT RBAC</text>
+</svg>

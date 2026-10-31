@@ -50,8 +50,13 @@ export default function MyStory({ profile }) {
           <div className="story-card-wrapper">
             <div className="profile-card glass-card">
               <div className="profile-header">
-                <div className="avatar-circle">
-                  <span className="avatar-initials">PC</span>
+                <div className="avatar-circle avatar-image-circle">
+                  <img 
+                    src="/assets/developer-avatar.svg" 
+                    alt="Pranjal Chirmade" 
+                    className="avatar-profile-img" 
+                  />
+                  <span className="avatar-live-status" title="Available for Roles"></span>
                 </div>
                 <div className="profile-meta">
                   <h3 className="profile-name">{profile.name}</h3>

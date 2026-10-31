@@ -26,20 +26,40 @@ const commands = {
   - AI/ML: Machine Learning, Scikit-Learn, Pandas, Health Risk Prediction
   - Security: JWT, Role-Based Access Control (RBAC), Bcrypt Hashing`,
 
-  projects: `=== Featured Software Repositories ===
-  1. SevaHealth AI [Python & AI/ML]
-     Preventive Healthcare & NCD Early-Warning Platform.
+  projects: `=== Featured Software Repositories (Public & Private) ===
+  1. DrGodly Telemedicine & Clinical OS [Next.js 16, React 19, FastAPI, HL7 FHIR R4, LiveKit] (🔒 Private)
+     AI-native telemedicine, ambient SOAP drafting & MCI tamper-evident QR e-prescriptions.
+     URL: https://github.com/pranjalchirmade09326-hash/DrGodly
+
+  2. KinGuardian Mobile & Cloud [React Native, Expo, FastAPI, PostgreSQL, Docker] (🔒 Private)
+     Internship flagship preventive health & family monitoring platform @ Good Health 24/7.
+     URL: https://github.com/pranjalchirmade09326-hash/Kinguardian1
+
+  3. Mindspace FHIR Healthcare Monorepo [Next.js 16, FastAPI, FHIR R4, FastMCP, Redis] (🌐 Public)
+     Standardized HL7 FHIR clinical backend with FastMCP server exposing tools to AI agents.
+     URL: https://github.com/pranjalchirmade09326-hash/Mindspace
+
+  4. DrGodly Pharmacy Assist [React Native, Expo, TypeScript, Voice AI, CDSCO 2026] (🔒 Private)
+     AI-powered clinical intake, multilingual Voice SBAR notes & 8 red-flag triage.
+     URL: https://github.com/pranjalchirmade09326-hash/Pharmacy-App-for-DrGodly
+
+  5. SteadyAI Platform Monorepo [Next.js 15, Kotlin/Compose, React Native, Airflow, Fastify] (🌐 Public)
+     Multi-client health & wellness platform with ETL data pipelines & multi-agent system.
+     URL: https://github.com/pranjalchirmade09326-hash/SteadyAI
+
+  6. SevaHealth AI [Python, AI/ML, Scikit-Learn, Predictive Risk] (🌐 Public)
+     Preventive Healthcare & NCD Early-Warning Decision-Intelligence Platform.
      URL: https://github.com/pranjalchirmade09326-hash/SevaHealthAI
 
-  2. JobConnect Portal [React, Node, Express, MySQL, JWT]
+  7. JobConnect Portal [React, Node, Express, MySQL, JWT] (🌐 Public)
      Full-stack enterprise recruitment application with 3-tier RBAC.
      URL: https://github.com/pranjalchirmade09326-hash/Jobconnect
 
-  3. CarCare Station Manager [React, Express, MySQL, Payments]
+  8. CarCare Station Manager [React, Express, MySQL, Payments] (🌐 Public)
      Automated workshop booking, vehicle tracking, and invoicing.
      URL: https://github.com/pranjalchirmade09326-hash/Carservicestation
 
-  4. Shopease E-Commerce [React, Express, MySQL, Bcrypt]
+  9. Shopease E-Commerce [React, Express, MySQL, Bcrypt] (🌐 Public)
      Decoupled online retail engine with transactional stock safety.
      URL: https://github.com/pranjalchirmade09326-hash/Shopease`,
 
@@ -56,6 +76,7 @@ const commands = {
 
   2. PG Diploma in Mobile Computing
      Centre for Development of Advanced Computing (C-DAC)
+     Result: Percentage: 69%
      Focus: Advanced enterprise architectures, Spring Boot, Java, mobile & cloud systems.`,
 
   socials: `=== Online Profiles & Code ===
