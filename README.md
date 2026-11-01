@@ -3,13 +3,6 @@
 
 ---
 
-## ⚡ Quick Start (Fastest 1-Click Way)
-
-In File Explorer, simply **Double-Click**:
-* 👉 **`start-all.bat`** (Starts the backend server and automatically opens your portfolio in the browser at `http://localhost:5000`)
-
----
-
 ## 💻 Running via Command Prompt (CMD)
 
 ### Option 1: Full-Stack Mode (Backend API + Frontend UI together)
@@ -29,14 +22,6 @@ cd /d D:\Portpolio\frontend
 npm run dev
 ```
 Then open your browser at: **`http://localhost:3000`**
-
----
-
-### Option 3: Instant Browser View (Zero-Server Mode)
-Double-click `D:\Portpolio\frontend\index.html` in File Explorer, or in CMD run:
-```cmd
-start D:\Portpolio\frontend\index.html
-```
 
 ---
 
