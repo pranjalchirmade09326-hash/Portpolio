@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import FloatingDock from './components/FloatingDock';
+import FloatingContact from './components/FloatingContact';
 import Hero from './components/Hero';
 import Marquee from './components/Marquee';
 import MyStory from './components/MyStory';
@@ -39,6 +40,7 @@ export default function App() {
       </div>
 
       <FloatingDock profile={profile} />
+      <FloatingContact profile={profile} />
       <Navbar profile={profile} theme={theme} toggleTheme={toggleTheme} />
       <Hero profile={profile} stats={stats} />
       <Marquee />

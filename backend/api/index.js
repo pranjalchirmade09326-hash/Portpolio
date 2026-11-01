@@ -7,8 +7,8 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-const profileData = require('../backend/data/profile.json');
-const projectsData = require('../backend/data/projects.json');
+const profileData = require('../data/profile.json');
+const projectsData = require('../data/projects.json');
 
 // Profile endpoint
 app.get('/api/profile', (req, res) => {
@@ -31,9 +31,9 @@ app.get('/api/projects', (req, res) => {
 app.post('/api/contact', (req, res) => {
   const { name, email, subject, message } = req.body;
   if (!name || !email || !message) {
-    return res.status(400).json({ 
-      success: false, 
-      message: 'Please provide name, email, and message.' 
+    return res.status(400).json({
+      success: false,
+      message: 'Please provide name, email, and message.'
     });
   }
   res.status(201).json({

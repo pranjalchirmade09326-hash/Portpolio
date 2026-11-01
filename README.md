@@ -1,6 +1,5 @@
 # Pranjal Chirmade - Full-Stack Portfolio (React + Node.js + MySQL)
 
-A modern, high-impact personal portfolio built with **React.js**, **Node.js + Express**, and **MySQL**, styled with the editorial ocean aesthetic of [bodhipatil.com](https://www.bodhipatil.com/).
 
 ---
 
@@ -87,11 +86,6 @@ d:\Portpolio\
 │       ├── projects.js               # GET /api/projects
 │       └── contact.js                # POST /api/contact & GET /api/contact/messages
 │
-├── start-all.bat                     # 1-Click full-stack launcher
-├── run-frontend.bat                  # 1-Click React frontend launcher
-└── run-backend.bat                   # 1-Click backend launcher
-```
-
 ---
 
 ## 🌐 Live Profiles
