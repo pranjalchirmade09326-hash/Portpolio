@@ -38,7 +38,7 @@ d:\Portpolio\
 │   └── src\                          # Modular React Components
 │       ├── main.jsx                  # React DOM root entrypoint
 │       ├── App.jsx                   # Master component orchestration
-│       ├── index.css                 # Exact Bodhi Patil ocean stylesheet
+│       ├── index.css                 # Modern ocean stylesheet & design system
 │       ├── data\
 │       │   └── portfolioData.js      # Centralized profile, projects & skills
 │       └── components\

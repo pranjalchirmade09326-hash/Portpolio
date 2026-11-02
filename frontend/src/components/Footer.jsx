@@ -27,7 +27,7 @@ export default function Footer({ profile }) {
         </div>
 
         <div className="footer-bottom">
-          <p>&copy; 2026 Pranjal Chirmade. All rights reserved. Crafted with React.js &amp; Bodhi Patil Aesthetic.</p>
+          <p>&copy; 2026 Pranjal Chirmade. All rights reserved. Designed &amp; Engineered with React.js &amp; Modern UI.</p>
           <a href="#hero" className="back-to-top" title="Back to top">
             <span>Back to Top</span>
             <i className="fas fa-arrow-up"></i>
