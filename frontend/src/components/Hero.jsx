@@ -17,7 +17,7 @@ export default function Hero({ profile, stats }) {
         {/* Availability Badge */}
         <div className="hero-badge-wrapper">
           <span className="pulse-indicator"></span>
-          <span className="hero-status-pill">Available for Full-Time Software Developer Roles</span>
+          <span className="hero-status-pill">Available for Full-Time AI &amp; Software Developer Roles</span>
         </div>
 
         {/* Headings */}
@@ -26,18 +26,18 @@ export default function Hero({ profile, stats }) {
             {profile.role}
           </p>
           <h1 className="hero-title">
-            Architecting Scalable <span className="gradient-text">Full-Stack Systems</span> &amp;{' '}
-            <span className="gradient-text-alt">AI/ML Solutions</span>
+            Engineering Intelligent <span className="gradient-text">AI Systems</span> &amp;{' '}
+            <span className="gradient-text-alt">Full-Stack Solutions</span>
           </h1>
         </div>
 
         {/* Quick Tech Highlights Chips */}
         <div className="hero-tech-chips">
+          <span className="tech-chip"><i className="fas fa-brain"></i> AI Agents &amp; LLM</span>
+          <span className="tech-chip"><i className="fab fa-python"></i> Python &amp; FastAPI</span>
           <span className="tech-chip"><i className="fab fa-react"></i> React / Next.js</span>
-          <span className="tech-chip"><i className="fab fa-java"></i> Java / Spring Boot</span>
           <span className="tech-chip"><i className="fab fa-node-js"></i> Node / Express</span>
-          <span className="tech-chip"><i className="fas fa-brain"></i> Python AI/ML</span>
-          <span className="tech-chip"><i className="fas fa-database"></i> MySQL / PostgreSQL</span>
+          <span className="tech-chip"><i className="fas fa-database"></i> PostgreSQL / Docker</span>
         </div>
 
         {/* Hero CTAs */}

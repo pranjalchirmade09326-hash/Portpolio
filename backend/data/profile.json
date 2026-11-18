@@ -1,26 +1,34 @@
 {
   "name": "Pranjal Chirmade",
-  "title": "Full-Stack Software Developer & AI Solutions",
+  "title": "AI Developer | Full-Stack Developer",
   "email": "pranjalchirmade09326@gmail.com",
   "phone": "+91-9270756299",
   "location": "Pune, Maharashtra, India",
   "github": "https://github.com/pranjalchirmade09326-hash",
   "linkedin": "https://www.linkedin.com/in/pranjal-chirmade/",
+  "summary": "AI Developer with a foundation in computer science and full-stack application development, currently contributing to healthcare technology initiatives at Good Health 24/7. Familiar with Python, FastAPI, REST APIs, PostgreSQL, Docker, LLM concepts, prompt engineering and AI-agent workflows, alongside JavaScript, React.js, Node.js and MySQL. Experienced in debugging application issues, working on video-intake workflows, supporting API integration and collaborating with a development team to improve product functionality.",
   "skills": {
-    "languages": ["Java", "JavaScript (ES6+)", "TypeScript", "Python", "C/C++", "SQL", "HTML5/CSS3"],
-    "frontend": ["React.js", "Next.js", "Redux Toolkit", "Tailwind CSS", "Vite", "Responsive Design", "Glassmorphism"],
-    "backend": ["Node.js", "Express.js", "Java Spring Boot", "RESTful APIs", "Microservices", "Hibernate/JPA"],
-    "databases": ["MySQL", "PostgreSQL", "MongoDB", "Redis", "ACID Transactions", "Schema Design"],
-    "devops": ["Docker", "Git", "GitHub Actions", "AWS Basics", "Linux/Bash", "Postman", "Vercel"],
-    "aiml": ["Python", "Scikit-Learn", "Pandas", "NumPy", "Predictive Risk Modeling", "Health Data Analytics"],
-    "security": ["JWT Authentication", "Role-Based Access Control (RBAC)", "Bcrypt Hashing", "OAuth 2.0 Basics"]
+    "aiml": ["LLM Fundamentals", "Prompt Engineering", "AI Agent Workflows", "Gemini API", "Python", "FastAPI", "Scikit-Learn", "Healthcare AI Solutions"],
+    "languages": ["Python", "Java", "JavaScript (ES6+)", "TypeScript", "C/C++", "SQL", "HTML5/CSS3"],
+    "frontend": ["React.js", "Next.js", "Redux Toolkit", "Tailwind CSS", "Vite", "Responsive Design"],
+    "backend": ["FastAPI", "Node.js", "Express.js", "Java Spring Boot", "RESTful APIs", "API Integration"],
+    "databases": ["PostgreSQL", "MySQL", "MongoDB", "Redis", "ACID Transactions", "Schema Design"],
+    "devops": ["Docker", "Git", "GitHub Actions", "Swagger / OpenAPI", "Linux/Bash", "Postman", "Vercel"],
+    "security": ["JWT Authentication & Authorization", "Role-Based Access Control (RBAC)", "Bcrypt Hashing"]
   },
   "experience": {
-    "role": "Software Engineer Intern (AI/ML)",
+    "role": "AI Developer Intern",
     "company": "Good Health 24/7 (KinGuard)",
     "period": "Aug 2026 - Present",
     "reporting": "Dr. Kalyan Kalwa",
-    "mode": "Remote"
+    "mode": "Remote",
+    "bullets": [
+      "Contribute to AI/ML and healthcare application development initiatives for the KinGuard project.",
+      "Work on video-intake workflows, investigate implementation issues and fix errors encountered during development.",
+      "Support application improvements by reviewing project gaps, identifying blockers and working on their resolution.",
+      "Collaborate with the development team and participate in project discussions to review updates and plan next steps.",
+      "Contribute to accessible digital healthcare solutions through feature development, debugging and workflow improvements."
+    ]
   },
   "education": [
     {
@@ -36,6 +44,13 @@
       "institution": "Centre for Development of Advanced Computing (CDAC)",
       "period": "Post Graduate",
       "percentage": "69%"
+    },
+    {
+      "degree": "AI Tools & Claude Workshop",
+      "field": "AI Workplace Productivity & Prompt Engineering",
+      "institution": "be10X",
+      "period": "Nov 2026",
+      "status": "Verified Certificate"
     }
   ]
 }

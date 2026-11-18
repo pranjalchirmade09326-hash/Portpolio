@@ -2,16 +2,32 @@ import React, { useState } from 'react';
 
 const skillCategories = [
   {
+    id: "aiml",
+    title: "AI & LLM Development",
+    icon: "fas fa-brain",
+    skills: [
+      { name: "LLM Fundamentals", icon: "fas fa-brain", highlight: true },
+      { name: "Prompt Engineering", icon: "fas fa-terminal", highlight: true },
+      { name: "AI Agent Concepts & Workflows", icon: "fas fa-network-wired", highlight: true },
+      { name: "Gemini API (Working Knowledge)", icon: "fas fa-sparkles", highlight: true },
+      { name: "Claude & ChatGPT AI Productivity", icon: "fas fa-robot", highlight: true },
+      { name: "Video-Intake & Clinical Workflows", icon: "fas fa-video", highlight: true },
+      { name: "Python (AI / ML & Async)", icon: "fab fa-python", highlight: true },
+      { name: "Machine Learning (Scikit-Learn)", icon: "fas fa-cogs", highlight: false },
+      { name: "FastMCP & Agent Tool Calling", icon: "fas fa-plug", highlight: false }
+    ]
+  },
+  {
     id: "languages",
     title: "Programming Languages",
     icon: "fas fa-code",
     skills: [
-      { name: "Java (Core, OOP, Multithreading)", icon: "fab fa-java", highlight: true },
+      { name: "Python (AI, FastAPI, Scripts)", icon: "fab fa-python", highlight: true },
       { name: "JavaScript (ES6+)", icon: "fab fa-js", highlight: true },
       { name: "TypeScript", icon: "fas fa-code", highlight: true },
-      { name: "Python (Data & AI)", icon: "fab fa-python", highlight: true },
+      { name: "Java (Core, OOP, Multithreading)", icon: "fab fa-java", highlight: true },
+      { name: "SQL (PostgreSQL, MySQL)", icon: "fas fa-database", highlight: true },
       { name: "C / C++", icon: "fas fa-microchip", highlight: false },
-      { name: "SQL (Complex Queries, Joins)", icon: "fas fa-database", highlight: false },
       { name: "HTML5 / Semantic Web", icon: "fab fa-html5", highlight: false }
     ]
   },
@@ -71,16 +87,15 @@ const skillCategories = [
     ]
   },
   {
-    id: "aiml",
-    title: "AI / ML & Intelligent Systems",
-    icon: "fas fa-brain",
+    id: "healthcare-ai",
+    title: "Healthcare AI & Standards",
+    icon: "fas fa-heartbeat",
     skills: [
-      { name: "Machine Learning in Python", icon: "fab fa-python", highlight: true },
-      { name: "Scikit-Learn Framework", icon: "fas fa-cogs", highlight: true },
-      { name: "Pandas & NumPy", icon: "fas fa-table", highlight: false },
-      { name: "HL7 FHIR R4 Healthcare Standards", icon: "fas fa-hospital", highlight: true },
-      { name: "Early Disease Predictive Modeling", icon: "fas fa-heartbeat", highlight: false },
-      { name: "Feature Engineering & Preprocessing", icon: "fas fa-filter", highlight: false }
+      { name: "HL7 FHIR R4 Clinical Standards", icon: "fas fa-hospital", highlight: true },
+      { name: "Early Disease Predictive Modeling", icon: "fas fa-heartbeat", highlight: true },
+      { name: "Clinical Decision Support (CDS)", icon: "fas fa-stethoscope", highlight: true },
+      { name: "Health Vitals Telemetry", icon: "fas fa-wave-square", highlight: false },
+      { name: "Data Preprocessing & Pandas", icon: "fas fa-table", highlight: false }
     ]
   },
   {

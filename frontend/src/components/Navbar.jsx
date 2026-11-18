@@ -27,7 +27,7 @@ export default function Navbar({ profile, theme, toggleTheme }) {
           <a href="#projects" className="nav-item" onClick={() => setMobileOpen(false)}>Projects</a>
           <a href="#skills" className="nav-item" onClick={() => setMobileOpen(false)}>Skills</a>
           <a href="#education" className="nav-item" onClick={() => setMobileOpen(false)}>Education</a>
-          <a href="#contact" className="nav-item" onClick={() => setMobileOpen(false)}>Contact</a>
+          <a href="#hero" className="nav-item" onClick={(e) => { e.preventDefault(); setMobileOpen(false); window.dispatchEvent(new CustomEvent('open-chatbot')); }}>AI Chatbot</a>
         </nav>
 
         <div className="nav-actions">
@@ -46,7 +46,7 @@ export default function Navbar({ profile, theme, toggleTheme }) {
             <i className="fab fa-github"></i>
           </a>
           <a href={`mailto:${profile.email}`} className="btn-nav-cta">
-            <span>Let's Connect</span>
+            <span>Hire Me</span>
             <i className="fas fa-arrow-right"></i>
           </a>
           <button 

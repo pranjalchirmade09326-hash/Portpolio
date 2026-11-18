@@ -1,7 +1,8 @@
 export const portfolioData = {
   profile: {
     name: "Pranjal Chirmade",
-    role: "Software Developer · Full-Stack & AI/ML Solutions",
+    role: "AI Developer | Full-Stack Developer",
+    summary: "AI Developer with a foundation in computer science and full-stack application development, currently contributing to healthcare technology initiatives at Good Health 24/7. Familiar with Python, FastAPI, REST APIs, PostgreSQL, Docker, LLM concepts, prompt engineering and AI-agent workflows, alongside JavaScript, React.js, Node.js and MySQL. Experienced in debugging application issues, working on video-intake workflows, supporting API integration and collaborating with a development team to improve product functionality.",
     email: "pranjalchirmade09326@gmail.com",
     phone: "+91-9270756299",
     location: "Pune, Maharashtra, India",
@@ -14,21 +15,23 @@ export const portfolioData = {
     { number: "9+", label: "Production & Research Repositories" },
     { number: "8.90", label: "B.E. Computer Science CGPA" },
     { number: "CDAC", label: "PG Diploma in Mobile Computing" },
-    { number: "AI/ML", label: "Good Health 24/7 Intern" }
+    { number: "AI Dev", label: "Good Health 24/7 (KinGuard)" }
   ],
   experience: {
-    role: "Software Engineer Intern (AI/ML)",
+    role: "AI Developer Intern",
     company: "Good Health 24/7 · KinGuard",
     period: "Aug 2026 – Present",
     mode: "Remote",
-    badge: "Active Internship",
+    badge: "Active AI Developer",
     reporting: "Reporting to Dr. Kalyan Kalwa",
     bullets: [
-      "Collaborating directly with the engineering and product team on core KinGuard initiatives and digital healthcare milestones.",
-      "Contributing to accessible, intelligent healthcare solutions designed for early preventive screening, patient monitoring, and risk workflows.",
-      "Integrating and optimizing data pipelines, frontend components, and backend API interactions for healthcare decision-support tools."
+      "Contribute to AI/ML and healthcare application development initiatives for the KinGuard project.",
+      "Work on video-intake workflows, investigate implementation issues and fix errors encountered during development.",
+      "Support application improvements by reviewing project gaps, identifying blockers and working on their resolution.",
+      "Collaborate with the development team and participate in project discussions to review updates and plan next steps.",
+      "Contribute to accessible digital healthcare solutions through feature development, debugging and workflow improvements."
     ],
-    tags: ["AI/ML Solutions", "Healthcare Tech", "Python", "REST APIs", "Data Analysis", "Cross-functional Collaboration"]
+    tags: ["AI Developer", "Prompt Engineering", "LLM Workflows", "Video-Intake", "FastAPI", "Python", "Healthcare Tech", "Docker", "REST APIs"]
   },
   projects: [
     {
@@ -256,6 +259,16 @@ export const portfolioData = {
       grade: "Percentage: 69%",
       gradeLabel: "First Class",
       description: "Intensive, industry-standard professional program covering enterprise Java, Spring Boot, modern JavaScript, web architectures, and scalable cloud backend services."
+    },
+    {
+      period: "Nov 2026",
+      degree: "AI Tools & Claude Workshop",
+      major: "AI Workplace Productivity & Prompt Engineering",
+      institution: "be10X",
+      grade: "Verified Certificate",
+      gradeLabel: "Certified",
+      certificateImage: "/assets/be10x-certificate.jpg",
+      description: "Completed the AI Tools Workshop by be10X, gaining practical skills in leveraging AI for workplace productivity. Learned how to create presentations, analyze data, and write/debug code efficiently using AI tools and ChatGPT to improve speed and productivity."
     }
   ]
 };
