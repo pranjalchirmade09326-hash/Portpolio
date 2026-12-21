@@ -5,7 +5,8 @@ from pathlib import Path
 from typing import Optional
 from fastapi import APIRouter, HTTPException, status
 from pydantic import BaseModel, Field
-from config.db import get_connection, is_db_connected
+from psycopg2.extras import RealDictCursor
+from config.db import get_connection, put_connection, is_db_connected
 
 router = APIRouter(prefix="/api/contact", tags=["Contact"])
 
@@ -37,36 +38,42 @@ def submit_contact(payload: ContactRequest):
             detail={"success": False, "message": "Please provide name, email, and message."},
         )
 
-    saved_in_mysql = False
+    saved_in_postgres = False
+    pg_id = None
 
-    # 1. Try saving into MySQL
+    # 1. Try saving into Neon PostgreSQL
     if is_db_connected():
         conn = None
         try:
             conn = get_connection()
             if conn:
-                cursor = conn.cursor()
-                sql = "INSERT INTO messages (name, email, subject, message) VALUES (%s, %s, %s, %s)"
-                cursor.execute(sql, (name, email, safe_subject, message))
-                conn.commit()
-                saved_in_mysql = True
-                print(f"✅ [MySQL Insert] Message from {name} saved into MySQL (ID: {cursor.lastrowid})")
-                cursor.close()
+                with conn.cursor() as cursor:
+                    sql = (
+                        "INSERT INTO messages (name, email, subject, message) "
+                        "VALUES (%s, %s, %s, %s) RETURNING id"
+                    )
+                    cursor.execute(sql, (name, email, safe_subject, message))
+                    pg_id = cursor.fetchone()[0]
+                    conn.commit()
+                    saved_in_postgres = True
+                    print(f"✅ [Neon Postgres Insert] Message from {name} saved (ID: {pg_id})")
         except Exception as db_err:
-            print(f"⚠️ [MySQL Error] Could not insert to MySQL, saving to backup file: {db_err}")
+            if conn:
+                conn.rollback()
+            print(f"⚠️ [Postgres Error] Could not insert to Neon Postgres, saving to backup file: {db_err}")
         finally:
             if conn:
-                conn.close()
+                put_connection(conn)
 
     # 2. Always keep backup in JSON
     _ensure_messages_file()
     new_message = {
-        "id": str(int(time.time() * 1000)),
+        "id": str(pg_id) if pg_id is not None else str(int(time.time() * 1000)),
         "name": name,
         "email": email,
         "subject": safe_subject,
         "message": message,
-        "savedInMysql": saved_in_mysql,
+        "savedInPostgres": saved_in_postgres,
         "receivedAt": datetime.now(timezone.utc).isoformat(),
     }
 
@@ -79,7 +86,7 @@ def submit_contact(payload: ContactRequest):
         return {
             "success": True,
             "message": "Thank you! Your message has been received.",
-            "savedInMysql": saved_in_mysql,
+            "savedInPostgres": saved_in_postgres,
             "data": {
                 "id": new_message["id"],
                 "name": new_message["name"],
@@ -101,16 +108,21 @@ def get_messages():
         try:
             conn = get_connection()
             if conn:
-                cursor = conn.cursor(dictionary=True)
-                cursor.execute("SELECT * FROM messages ORDER BY id DESC")
-                rows = cursor.fetchall()
-                cursor.close()
-                return {"success": True, "source": "mysql", "count": len(rows), "data": rows}
-        except Exception:
-            print("Falling back to file...")
+                with conn.cursor(cursor_factory=RealDictCursor) as cursor:
+                    cursor.execute(
+                        "SELECT id, name, email, subject, message, created_at "
+                        "FROM messages ORDER BY id DESC"
+                    )
+                    rows = [dict(row) for row in cursor.fetchall()]
+                    for row in rows:
+                        if row.get("created_at"):
+                            row["created_at"] = row["created_at"].isoformat()
+                    return {"success": True, "source": "postgres", "count": len(rows), "data": rows}
+        except Exception as err:
+            print(f"Falling back to file ({err})...")
         finally:
             if conn:
-                conn.close()
+                put_connection(conn)
 
     try:
         _ensure_messages_file()

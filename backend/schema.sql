@@ -1,14 +1,10 @@
 -- =======================================================
--- Pranjal Chirmade - Portfolio Database Schema
--- Database: portfolio_db
+-- Pranjal Chirmade - Portfolio Database Schema (PostgreSQL / Neon)
 -- =======================================================
-
-CREATE DATABASE IF NOT EXISTS portfolio_db;
-USE portfolio_db;
 
 -- 1. Contact Inquiries Table
 CREATE TABLE IF NOT EXISTS messages (
-    id INT AUTO_INCREMENT PRIMARY KEY,
+    id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     email VARCHAR(150) NOT NULL,
     subject VARCHAR(200),
@@ -28,9 +24,10 @@ CREATE TABLE IF NOT EXISTS projects (
 );
 
 -- Seed initial projects if table is empty
-INSERT IGNORE INTO projects (id, title, category, tagline, description, github_url, tech_stack)
-VALUES 
-('sevahealth', 'SevaHealth AI', 'aiml', 'Preventive Healthcare & NCD Early-Warning Platform', 'AI-assisted preventive healthcare platform for early identification of NCD risks.', 'https://github.com/pranjalchirmade09326-hash/SevaHealthAI', 'Python, AI/ML, REST APIs, Health Analytics'),
-('jobconnect', 'JobConnect Portal', 'fullstack', 'Role-Based Hiring & Career Platform', 'Full-stack recruitment portal with 3-tier Role-Based Access Control (Admin, Employer, Job Seeker).', 'https://github.com/pranjalchirmade09326-hash/Jobconnect', 'React.js, Node.js, Express.js, MySQL, JWT'),
-('carcare', 'CarCare Station Manager', 'systems', 'Automated Vehicle Booking & Tracking', 'Automotive service management system with bay tracking and payment integration.', 'https://github.com/pranjalchirmade09326-hash/Carservicestation', 'React.js, Node.js, Express.js, MySQL, Payments'),
-('shopease', 'Shopease E-Commerce', 'fullstack', 'Decoupled Online Retail Store', 'Decoupled React-Express e-commerce platform with ACID transactional inventory handling.', 'https://github.com/pranjalchirmade09326-hash/Shopease', 'React.js, Node.js, Express.js, MySQL, Bcrypt, JWT');
+INSERT INTO projects (id, title, category, tagline, description, github_url, tech_stack)
+VALUES
+('pha', 'Personal Health Assistant (PHA)', 'aiml', 'Multi-Turn AI Health Assistant with Structured LLM Prompts & Guardrails', 'Built an AI health assistant that collects user symptoms, answers health queries, and generates clear summaries using structured LLM prompts.', 'https://github.com/pranjalchirmade09326-hash', 'Python, FastAPI, Gemini API, PostgreSQL, React.js'),
+('workflow-agent', 'AI Task & Workflow Automation Agent', 'aiml', 'Sequential Multi-Step Task Decomposition & Automated API Execution', 'Created a tool-calling AI agent that breaks down user requests into sequential steps and executes external API calls automatically.', 'https://github.com/pranjalchirmade09326-hash', 'Python, FastAPI, LangChain, Gemini API, REST APIs'),
+('rag-qa-agent', 'Multi-Document RAG Q&A Assistant Agent', 'aiml', 'Source-Grounded PDF Q&A Agent with FAISS Vector Search & Memory', 'Built a document Q&A agent using text chunking, vector embeddings, and FAISS similarity search to answer questions from uploaded PDFs.', 'https://github.com/pranjalchirmade09326-hash', 'Python, LangGraph, FAISS, FastAPI, Gemini API'),
+('jobconnect', 'Job Portal Web Application', 'fullstack', 'Role-Based Job Listings, Applications & JWT Auth', 'Developed a full-stack job portal supporting job listings, applications, and role-based access for Job Seekers, Employers, and Admins.', 'https://github.com/pranjalchirmade09326-hash/Jobconnect', 'React.js, Node.js, Express.js, MySQL, JWT')
+ON CONFLICT (id) DO NOTHING;

@@ -61,7 +61,7 @@ def health_check():
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "service": "Pranjal Chirmade Portfolio API",
         "runtime": "Python FastAPI",
-        "mysqlConnected": is_db_connected(),
+        "postgresConnected": is_db_connected(),
     }
 
 

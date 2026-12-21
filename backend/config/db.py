@@ -1,56 +1,71 @@
 import os
+from pathlib import Path
 from dotenv import load_dotenv
 
-load_dotenv()
+# Load root .env.local (Neon CLI output) and backend/.env
+ROOT_ENV_LOCAL = Path(__file__).resolve().parent.parent.parent / ".env.local"
+BACKEND_ENV = Path(__file__).resolve().parent.parent / ".env"
+if ROOT_ENV_LOCAL.exists():
+    load_dotenv(ROOT_ENV_LOCAL)
+if BACKEND_ENV.exists():
+    load_dotenv(BACKEND_ENV, override=True)
 
 try:
-    import mysql.connector
-    from mysql.connector import pooling
+    import psycopg2
+    from psycopg2 import pool as pg_pool
 except ImportError:
-    mysql = None
-    pooling = None
+    psycopg2 = None
+    pg_pool = None
 
 _pool = None
 _is_connected = False
 
 
 def init_db():
-    """Initialize MySQL connection pool with graceful JSON fallback."""
+    """Initialize Neon PostgreSQL connection pool with graceful JSON fallback."""
     global _pool, _is_connected
 
-    if pooling is None:
+    if pg_pool is None:
         _is_connected = False
-        print("⚠️ [MySQL Notice] mysql-connector-python not installed. Using local JSON backup mode.")
+        print("⚠️ [Postgres Notice] psycopg2-binary not installed. Using local JSON backup mode.")
         return
 
-    db_name = os.getenv("DB_NAME", "portfolio_db")
+    database_url = os.getenv("DATABASE_URL") or os.getenv("DATABASE_URL_UNPOOLED")
+    if not database_url:
+        _is_connected = False
+        print("⚠️ [Postgres Notice] DATABASE_URL not set. Using local JSON backup mode.")
+        return
+
     try:
-        _pool = pooling.MySQLConnectionPool(
-            pool_name="portfolio_pool",
-            pool_size=5,
-            host=os.getenv("DB_HOST", "localhost"),
-            user=os.getenv("DB_USER", "root"),
-            password=os.getenv("DB_PASSWORD", ""),
-            database=db_name,
-            port=int(os.getenv("DB_PORT", "3306")),
-            connection_timeout=3,
+        _pool = pg_pool.ThreadedConnectionPool(
+            minconn=1,
+            maxconn=10,
+            dsn=database_url,
+            connect_timeout=10,
         )
-        conn = _pool.get_connection()
-        conn.close()
+        conn = _pool.getconn()
+        with conn.cursor() as cur:
+            cur.execute("SELECT 1;")
+        _pool.putconn(conn)
         _is_connected = True
-        print(f"✅ [MySQL Database] Connected successfully to {db_name}")
+        print("✅ [Neon PostgreSQL] Connected successfully via pooled DATABASE_URL")
     except Exception as err:
         _pool = None
         _is_connected = False
-        print(f"⚠️ [MySQL Notice] Could not connect to MySQL ({err}). Using local JSON backup mode.")
-        print("💡 Tip: Make sure MySQL is running and DB_PASSWORD in backend/.env is correct.")
+        print(f"⚠️ [Postgres Notice] Could not connect to Neon PostgreSQL ({err}). Using local JSON backup mode.")
 
 
 def get_connection():
-    """Return a pooled MySQL connection if available."""
+    """Return a pooled PostgreSQL connection if available."""
     if _pool is not None and _is_connected:
-        return _pool.get_connection()
+        return _pool.getconn()
     return None
+
+
+def put_connection(conn):
+    """Return a connection back to the pool."""
+    if _pool is not None and conn is not None:
+        _pool.putconn(conn)
 
 
 def is_db_connected() -> bool:
