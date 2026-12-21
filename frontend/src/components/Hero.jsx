@@ -1,96 +1,108 @@
 import React from 'react';
 
-export default function Hero({ profile, stats }) {
-  const getStatIcon = (index) => {
-    switch (index) {
-      case 0: return 'fas fa-code-branch';
-      case 1: return 'fas fa-graduation-cap';
-      case 2: return 'fas fa-microchip';
-      case 3: return 'fas fa-brain';
-      default: return 'fas fa-check-circle';
-    }
-  };
+const buildPillars = [
+  {
+    icon: 'fas fa-server',
+    title: 'Backend & Systems',
+    desc: 'High-throughput REST APIs, FastAPI, Node.js/Express, Spring Boot, PostgreSQL, MySQL, and containerized Docker services.',
+  },
+  {
+    icon: 'fas fa-heartbeat',
+    title: 'Healthcare Software',
+    desc: 'HL7 FHIR R4 clinical data layers, telemedicine workflows, video-intake pipelines, and CDSCO-aligned clinical triage.',
+  },
+  {
+    icon: 'fas fa-brain',
+    title: 'AI-Native Products',
+    desc: 'LLM workflows, prompt engineering, FastMCP agent tool-calling, ambient SOAP synthesis, and preventive risk intelligence.',
+  },
+  {
+    icon: 'fas fa-layer-group',
+    title: 'Mobile & Full-Stack',
+    desc: 'End-to-end React 19, Next.js App Router, React Native (Expo), and TypeScript interfaces built for production reliability.',
+  },
+];
 
+export default function Hero({ profile }) {
   return (
-    <section className="hero-section" id="hero">
-      <div className="hero-container">
-        {/* Availability Badge */}
-        <div className="hero-badge-wrapper">
-          <span className="pulse-indicator"></span>
-          <span className="hero-status-pill">Available for Full-Time AI &amp; Software Developer Roles</span>
+    <>
+      <section className="hero-section" id="hero">
+        <div className="hero-card">
+          <div className="hero-mesh" aria-hidden="true"></div>
+          <div className="hero-noise" aria-hidden="true"></div>
+
+          <div className="hero-inner">
+            <div className="eyebrow">
+              <span className="eyebrow-dot" aria-hidden="true"></span>
+              <span>AI DEVELOPER BUILDING BACKEND, HEALTHCARE &amp; AI-NATIVE SYSTEMS.</span>
+            </div>
+
+            <h1 className="hero-title">{profile.name}</h1>
+
+            <p className="hero-bio">
+              Agentic AI &amp; Full-Stack Software Engineer based in <strong>Pune, India</strong>, currently building
+              AI-assisted healthcare features and backend services at <strong>Good Health 24/7</strong>.
+              Focused on Python, FastAPI, LangChain, LangGraph, RAG systems, React/Next.js, and PostgreSQL.
+            </p>
+
+            <div className="hero-cta-row">
+              <a href="#projects" className="btn-primary-pill">
+                <span>View portfolio</span>
+                <i className="fas fa-arrow-down" style={{ fontSize: '0.78rem' }}></i>
+              </a>
+              <a href="#contact" className="btn-outline-pill">
+                <span>Contact me</span>
+              </a>
+              <a
+                href={profile.resumePath}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost-link"
+              >
+                <i className="fas fa-file-alt"></i>
+                <span>View resume</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-block" aria-label="What I build">
+        <div className="section-header-row">
+          <div>
+            <div className="section-eyebrow">
+              <i className="fas fa-cubes"></i>
+              <span>CAPABILITIES</span>
+            </div>
+            <h2 className="section-heading">What I build</h2>
+          </div>
         </div>
 
-        {/* Headings */}
-        <div className="hero-headings">
-          <p className="hero-subhead">
-            {profile.role}
-          </p>
-          <h1 className="hero-title">
-            Engineering Intelligent <span className="gradient-text">AI Systems</span> &amp;{' '}
-            <span className="gradient-text-alt">Full-Stack Solutions</span>
-          </h1>
-        </div>
-
-        {/* Quick Tech Highlights Chips */}
-        <div className="hero-tech-chips">
-          <span className="tech-chip"><i className="fas fa-brain"></i> AI Agents &amp; LLM</span>
-          <span className="tech-chip"><i className="fab fa-python"></i> Python &amp; FastAPI</span>
-          <span className="tech-chip"><i className="fab fa-react"></i> React / Next.js</span>
-          <span className="tech-chip"><i className="fab fa-node-js"></i> Node / Express</span>
-          <span className="tech-chip"><i className="fas fa-database"></i> PostgreSQL / Docker</span>
-        </div>
-
-        {/* Hero CTAs */}
-        <div className="hero-cta-group">
-          <a href="#projects" className="btn-cta btn-cta-primary">
-            <span>Explore Projects</span>
-            <i className="fas fa-arrow-down"></i>
-          </a>
-          <a 
-            href={profile.resumePath} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="btn-cta btn-cta-secondary" 
-            title="Inspect Verified Resume Snapshot"
-          >
-            <i className="fas fa-file-pdf"></i>
-            <span>View Resume</span>
-          </a>
-          <a 
-            href={profile.linkedinUrl} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="btn-cta btn-cta-social" 
-            title="Connect on LinkedIn"
-          >
-            <i className="fab fa-linkedin-in"></i>
-            <span>LinkedIn</span>
-          </a>
-          <a 
-            href={profile.githubUrl} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="btn-cta btn-cta-social" 
-            title="Explore GitHub Repositories"
-          >
-            <i className="fab fa-github"></i>
-            <span>GitHub</span>
-          </a>
-        </div>
-
-        {/* Quick Stats Grid */}
-        <div className="hero-stats-grid">
-          {stats.map((s, index) => (
-            <div className="stat-card" key={index}>
-              <div className="stat-icon-wrapper">
-                <i className={getStatIcon(index)}></i>
+        <div className="bento-grid-2x2">
+          {buildPillars.map((item) => (
+            <div className="bento-card" key={item.title}>
+              <div className="bento-icon">
+                <i className={item.icon}></i>
               </div>
-              <div className="stat-number">{s.number}</div>
-              <div className="stat-label">{s.label}</div>
+              <h3 className="bento-title">{item.title}</h3>
+              <p className="bento-desc">{item.desc}</p>
             </div>
           ))}
         </div>
-      </div>
-    </section>
+
+        <div className="worked-with-strip">
+          <span className="worked-label">Worked &amp; trained with</span>
+          <span className="org-pill">
+            Good Health 24/7 <span>· AI Developer</span>
+          </span>
+          <span className="org-pill">
+            C-DAC <span>· PG-DMC</span>
+          </span>
+          <span className="org-pill">
+            NMU <span>· B.E. CSE (8.90 CGPA)</span>
+          </span>
+        </div>
+      </section>
+    </>
   );
 }

@@ -1,92 +1,104 @@
-import React from 'react';
+'use client';
+
+import React, { useEffect } from 'react';
 
 export default function ProjectModal({ project, onClose }) {
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
   if (!project) return null;
 
-  const isPrivate = project.visibility === 'private';
-
   return (
-    <div className="modal-backdrop active" onClick={onClose} role="dialog" aria-modal="true">
-      <div className="modal-dialog glass-card" onClick={e => e.stopPropagation()}>
-        <button className="modal-close" onClick={onClose} aria-label="Close modal">
-          <i className="fas fa-times"></i>
-        </button>
-
-        <div className="modal-content">
-          <div className="modal-header-meta">
-            <span className="project-type-tag">{project.type}</span>
-            {isPrivate ? (
-              <span className="project-visibility-badge private" style={{ marginLeft: '10px' }}>
-                <i className="fas fa-lock"></i> Private Repository
-              </span>
-            ) : (
-              <span className="project-visibility-badge public" style={{ marginLeft: '10px' }}>
-                <i className="fas fa-globe"></i> Open Source
-              </span>
-            )}
+    <div className="modal-backdrop" onClick={onClose}>
+      <div className="project-modal-card" onClick={(e) => e.stopPropagation()}>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'flex-start',
+            justifyContent: 'space-between',
+            gap: '16px',
+            marginBottom: '16px',
+          }}
+        >
+          <div>
+            <span className="status-badge active" style={{ marginBottom: '10px' }}>
+              {project.type}
+            </span>
+            <h2 className="project-title-serif" style={{ marginTop: '8px' }}>
+              {project.title}
+            </h2>
+            <p className="project-highlight-lead" style={{ marginBottom: 0 }}>
+              {project.tagline}
+            </p>
           </div>
+          <button
+            type="button"
+            className="modal-close-btn"
+            onClick={onClose}
+            aria-label="Close modal"
+          >
+            <i className="fas fa-times"></i>
+          </button>
+        </div>
 
-          <h3>{project.title}</h3>
-          <p className="modal-subtitle">{project.tagline}</p>
-          <p>{project.description}</p>
+        <p className="project-desc-text">{project.description}</p>
 
-          {isPrivate && (
-            <div className="modal-private-notice">
-              <i className="fas fa-shield-alt"></i>
-              <div>
-                <strong>Private Enterprise / Internship Repository:</strong>
-                <p style={{ margin: '4px 0 0 0', fontSize: '0.85rem' }}>
-                  This repository contains proprietary production architecture and IP. Verified recruiters, collaborators, and engineering leads can request codebase access or a walkthrough session.
-                </p>
-              </div>
+        {project.features?.length > 0 && (
+          <div style={{ marginBottom: '18px' }}>
+            <div className="skill-group-title" style={{ marginBottom: '8px' }}>
+              <i className="fas fa-bolt"></i>
+              <span>Key Features</span>
             </div>
-          )}
-
-          <h4 className="modal-section-title">
-            <i className="fas fa-layer-group"></i> Architecture &amp; Engineering Highlights
-          </h4>
-          <ul className="modal-list">
-            {project.architecture.map((item, idx) => (
-              <li key={idx}>
-                <i className="fas fa-check-circle"></i>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-
-          <h4 className="modal-section-title">
-            <i className="fas fa-microchip"></i> Technology Stack
-          </h4>
-          <div className="project-tech-pills" style={{ marginBottom: '1.5rem' }}>
-            {project.techStack.map((tech, idx) => (
-              <span key={idx}>{tech}</span>
-            ))}
+            <ul className="timeline-bullets" style={{ marginBottom: 0 }}>
+              {project.features.map((f, i) => (
+                <li key={i}>{f}</li>
+              ))}
+            </ul>
           </div>
+        )}
 
-          <div className="modal-actions">
-            <a 
-              href={project.githubUrl} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="btn-primary"
+        {project.architecture?.length > 0 && (
+          <div style={{ marginBottom: '18px' }}>
+            <div className="skill-group-title" style={{ marginBottom: '8px' }}>
+              <i className="fas fa-sitemap"></i>
+              <span>System Architecture</span>
+            </div>
+            <ul className="timeline-bullets" style={{ marginBottom: 0 }}>
+              {project.architecture.map((a, i) => (
+                <li key={i}>{a}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <div className="tech-pill-row" style={{ marginBottom: '18px' }}>
+          {project.techStack?.map((tech, i) => (
+            <span className="tech-pill" key={i}>
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary-pill"
             >
-              <i className={isPrivate ? "fas fa-lock" : "fab fa-github"}></i>
-              <span>{isPrivate ? "Inspect on GitHub (Private)" : "View Source on GitHub"}</span>
+              <i className="fab fa-github"></i>
+              <span>View Repository</span>
             </a>
-            {isPrivate && (
-              <a 
-                href={`mailto:pranjalchirmade09326@gmail.com?subject=Code%20Access%20Request:%20${encodeURIComponent(project.title)}`}
-                className="btn-secondary"
-                style={{ background: 'rgba(245, 158, 11, 0.15)', borderColor: 'rgba(245, 158, 11, 0.3)', color: '#fbbf24' }}
-              >
-                <i className="fas fa-paper-plane"></i>
-                <span>Request Code Access</span>
-              </a>
-            )}
-            <button className="btn-secondary" onClick={onClose}>
-              <span>Close Details</span>
-            </button>
-          </div>
+          )}
+          <button type="button" className="btn-outline-pill" onClick={onClose}>
+            Close
+          </button>
         </div>
       </div>
     </div>

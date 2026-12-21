@@ -1,39 +1,99 @@
 export const portfolioData = {
   profile: {
     name: "Pranjal Chirmade",
-    role: "AI Developer | Full-Stack Developer",
-    summary: "AI Developer with a foundation in computer science and full-stack application development, currently contributing to healthcare technology initiatives at Good Health 24/7. Familiar with Python, FastAPI, REST APIs, PostgreSQL, Docker, LLM concepts, prompt engineering and AI-agent workflows, alongside JavaScript, React.js, Node.js and MySQL. Experienced in debugging application issues, working on video-intake workflows, supporting API integration and collaborating with a development team to improve product functionality.",
+    role: "Agentic AI Developer | AI & Full-Stack Software Engineer",
+    summary: "Software Engineer with hands-on experience in Python, FastAPI, LLM workflows, and full-stack development. Seeking an Agentic AI Developer role to build reliable multi-step AI agents, tool-calling pipelines, and RAG systems backed by clean, production-ready APIs.",
     email: "pranjalchirmade09326@gmail.com",
     phone: "+91-9270756299",
     location: "Pune, Maharashtra, India",
     languages: "English, Hindi, Marathi",
     githubUrl: "https://github.com/pranjalchirmade09326-hash",
     linkedinUrl: "https://www.linkedin.com/in/pranjal-chirmade/",
-    resumePath: "/assets/resume-preview.jpg"
+    resumePath: "/resume"
   },
   stats: [
-    { number: "9+", label: "Production & Research Repositories" },
+    { number: "10+", label: "AI Agent & Full-Stack Projects" },
     { number: "8.90", label: "B.E. Computer Science CGPA" },
-    { number: "CDAC", label: "PG Diploma in Mobile Computing" },
-    { number: "AI Dev", label: "Good Health 24/7 (KinGuard)" }
+    { number: "C-DAC", label: "PG-DMC (Aug 2025 – Feb 2026)" },
+    { number: "AI Dev", label: "Good Health 24/7 (Remote)" }
   ],
   experience: {
-    role: "AI Developer Intern",
-    company: "Good Health 24/7 · KinGuard",
+    role: "AI Developer",
+    company: "Good Health 24/7",
     period: "Aug 2026 – Present",
     mode: "Remote",
     badge: "Active AI Developer",
-    reporting: "Reporting to Dr. Kalyan Kalwa",
+    reporting: "Healthcare AI & FastAPI Backend",
     bullets: [
-      "Contribute to AI/ML and healthcare application development initiatives for the KinGuard project.",
-      "Work on video-intake workflows, investigate implementation issues and fix errors encountered during development.",
-      "Support application improvements by reviewing project gaps, identifying blockers and working on their resolution.",
-      "Collaborate with the development team and participate in project discussions to review updates and plan next steps.",
-      "Contribute to accessible digital healthcare solutions through feature development, debugging and workflow improvements."
+      "Develop and maintain AI-assisted healthcare application features and backend services in Python and FastAPI.",
+      "Build, debug, and stabilize automated video-intake workflows, fixing runtime errors and handling edge cases.",
+      "Review system gaps, resolve API integration blockers, and improve response reliability across core user flows.",
+      "Collaborate with developers during sprint reviews to test updates, refine prompts, and ship product improvements."
     ],
-    tags: ["AI Developer", "Prompt Engineering", "LLM Workflows", "Video-Intake", "FastAPI", "Python", "Healthcare Tech", "Docker", "REST APIs"]
+    tags: ["Agentic AI", "Python", "FastAPI", "LLM Workflows", "Prompt Engineering", "Video-Intake", "REST APIs", "Healthcare Tech"]
   },
   projects: [
+    {
+      id: "pha",
+      title: "Personal Health Assistant (PHA)",
+      category: "aiml",
+      visibility: "public",
+      type: "Agentic AI Healthcare Assistant",
+      tagline: "Multi-Turn AI Health Assistant with Structured LLM Prompts & Guardrails",
+      description: "Built an AI health assistant that collects user symptoms, answers health queries, and generates clear summaries using structured LLM prompts, backed by FastAPI and PostgreSQL.",
+      githubUrl: "https://github.com/pranjalchirmade09326-hash",
+      features: [
+        "Collects user symptoms, answers health queries, and generates clear summaries using structured LLM prompts",
+        "Integrated FastAPI endpoints with PostgreSQL storage and input validation to maintain context across multi-turn conversations",
+        "Added prompt guardrails and fallback responses to keep guidance accurate and prevent off-topic outputs"
+      ],
+      techStack: ["Python", "FastAPI", "Gemini API", "PostgreSQL", "React.js"],
+      architecture: [
+        "Structured LLM prompt pipeline using Gemini API for symptom intake and clinical-style summary generation.",
+        "FastAPI backend with strict Pydantic input validation and PostgreSQL persistence for multi-turn conversation context.",
+        "Safety layer implementing prompt guardrails and deterministic fallback responses to prevent off-topic outputs."
+      ]
+    },
+    {
+      id: "workflow-agent",
+      title: "AI Task & Workflow Automation Agent",
+      category: "aiml",
+      visibility: "public",
+      type: "Tool-Calling AI Agent",
+      tagline: "Sequential Multi-Step Task Decomposition & Automated API Execution",
+      description: "Created a tool-calling AI agent that breaks down user requests into sequential steps and executes external API calls automatically with structured JSON parsing and retry logic.",
+      githubUrl: "https://github.com/pranjalchirmade09326-hash",
+      features: [
+        "Tool-calling AI agent that breaks down user requests into sequential steps and executes external API calls automatically",
+        "Implemented structured JSON output parsing, retry logic, and step-by-step execution logs for reliable debugging"
+      ],
+      techStack: ["Python", "FastAPI", "LangChain", "Gemini API", "REST APIs"],
+      architecture: [
+        "LangChain + Gemini API planner decomposing natural-language requests into ordered tool-calling steps.",
+        "Structured JSON output parser with automatic retry policies for resilient external REST API execution.",
+        "Step-by-step execution trace logs exposed through FastAPI for transparent debugging and observability."
+      ]
+    },
+    {
+      id: "rag-qa-agent",
+      title: "Multi-Document RAG Q&A Assistant Agent",
+      category: "aiml",
+      visibility: "public",
+      type: "Retrieval-Augmented Generation (RAG) Agent",
+      tagline: "Source-Grounded PDF Q&A Agent with FAISS Vector Search & Memory",
+      description: "Built a document Q&A agent using text chunking, vector embeddings, and FAISS similarity search to answer questions from uploaded PDFs with conversation memory and hallucination checks.",
+      githubUrl: "https://github.com/pranjalchirmade09326-hash",
+      features: [
+        "Document Q&A agent using text chunking, vector embeddings, and similarity search to answer questions from uploaded PDFs",
+        "Added conversation memory and source-grounded response checks to minimize hallucinations and improve answer accuracy"
+      ],
+      techStack: ["Python", "LangGraph", "FAISS", "FastAPI", "Gemini API"],
+      architecture: [
+        "PDF ingestion pipeline performing semantic text chunking, embedding generation, and FAISS vector indexing.",
+        "LangGraph stateful agent workflow combining multi-turn conversation memory with retrieved document context.",
+        "Source-grounded verification step ensuring responses cite retrieved chunks and minimize hallucinations."
+      ]
+    },
     {
       id: "drgodly",
       title: "DrGodly Telemedicine & Clinical OS",
@@ -175,24 +235,22 @@ export const portfolioData = {
     },
     {
       id: "jobconnect",
-      title: "JobConnect Portal",
+      title: "Job Portal Web Application",
       category: "fullstack",
       visibility: "public",
-      type: "Enterprise Recruitment Platform",
-      tagline: "Role-Based Hiring & Career Application Platform",
-      description: "A comprehensive hiring portal connecting job seekers, employers, and administrators. Engineered with modular REST APIs, secure JWT authentication, and interactive applicant tracking pipelines.",
+      type: "Full-Stack Recruitment Platform",
+      tagline: "Role-Based Job Listings, Applications & JWT Auth",
+      description: "Developed a full-stack job portal supporting job listings, applications, and role-based access for Job Seekers, Employers, and Admins with RESTful CRUD APIs and JWT authentication.",
       githubUrl: "https://github.com/pranjalchirmade09326-hash/Jobconnect",
       features: [
-        "Multi-tier Role-Based Access Control (Job Seeker, Employer, Admin)",
-        "Dynamic job posting, resume submissions, and applicant status pipelines",
-        "Real-time keyword search, salary filters, and location indexing"
+        "Supports job listings, applications, and role-based access for Job Seekers, Employers, and Admins",
+        "Implemented RESTful CRUD APIs, search and filtering, and JWT authentication tested end-to-end with Postman"
       ],
-      techStack: ["React.js", "Node.js", "Express.js", "MySQL", "JWT", "CRUD"],
+      techStack: ["React.js", "Node.js", "Express.js", "MySQL", "JWT"],
       architecture: [
-        "Role-Based Access Control (RBAC) securely separating Job Seekers, Employers, and System Admins with JWT tokens.",
-        "Comprehensive job lifecycle: drafting openings, salary ranges, location parameters, and applicant tracking status pipelines.",
-        "Job application management supporting resume uploads and status review pipelines.",
-        "High-speed indexed search and dynamic filtering by keywords and experience levels."
+        "Role-Based Access Control (RBAC) separating Job Seekers, Employers, and Admins with JWT tokens.",
+        "RESTful CRUD APIs for job postings, resume submissions, and applicant status pipelines.",
+        "High-speed MySQL search and dynamic filtering tested end-to-end with Postman."
       ]
     },
     {
@@ -252,13 +310,22 @@ export const portfolioData = {
       description: "Focused on Object-Oriented Software Design, Database Management Systems, Computer Networks, and Full-Stack Engineering."
     },
     {
-      period: "Post Graduate",
-      degree: "PG Diploma in Mobile Computing",
+      period: "Aug 2025 – Feb 2026",
+      degree: "Post Graduate Diploma in Mobile Computing (PG-DMC)",
       major: "Advanced Computing & Mobile Systems",
       institution: "Centre for Development of Advanced Computing (C-DAC)",
       grade: "Percentage: 69%",
       gradeLabel: "First Class",
       description: "Intensive, industry-standard professional program covering enterprise Java, Spring Boot, modern JavaScript, web architectures, and scalable cloud backend services."
+    },
+    {
+      period: "Verified",
+      degree: "Google AI / Generative AI Certification",
+      major: "Generative AI, LLMs & Prompt Engineering",
+      institution: "Google",
+      grade: "Certified",
+      gradeLabel: "Google",
+      description: "Completed Google AI / Generative AI Certification covering large language models, prompt engineering, and applied generative AI workflows."
     },
     {
       period: "Nov 2026",

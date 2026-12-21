@@ -1,33 +1,40 @@
 {
   "name": "Pranjal Chirmade",
-  "title": "AI Developer | Full-Stack Developer",
+  "title": "Agentic AI Developer | AI & Full-Stack Software Engineer",
   "email": "pranjalchirmade09326@gmail.com",
   "phone": "+91-9270756299",
   "location": "Pune, Maharashtra, India",
   "github": "https://github.com/pranjalchirmade09326-hash",
   "linkedin": "https://www.linkedin.com/in/pranjal-chirmade/",
-  "summary": "AI Developer with a foundation in computer science and full-stack application development, currently contributing to healthcare technology initiatives at Good Health 24/7. Familiar with Python, FastAPI, REST APIs, PostgreSQL, Docker, LLM concepts, prompt engineering and AI-agent workflows, alongside JavaScript, React.js, Node.js and MySQL. Experienced in debugging application issues, working on video-intake workflows, supporting API integration and collaborating with a development team to improve product functionality.",
+  "summary": "Software Engineer with hands-on experience in Python, FastAPI, LLM workflows, and full-stack development. Seeking an Agentic AI Developer role to build reliable multi-step AI agents, tool-calling pipelines, and RAG systems backed by clean, production-ready APIs.",
   "skills": {
-    "aiml": ["LLM Fundamentals", "Prompt Engineering", "AI Agent Workflows", "Gemini API", "Python", "FastAPI", "Scikit-Learn", "Healthcare AI Solutions"],
-    "languages": ["Python", "Java", "JavaScript (ES6+)", "TypeScript", "C/C++", "SQL", "HTML5/CSS3"],
-    "frontend": ["React.js", "Next.js", "Redux Toolkit", "Tailwind CSS", "Vite", "Responsive Design"],
-    "backend": ["FastAPI", "Node.js", "Express.js", "Java Spring Boot", "RESTful APIs", "API Integration"],
-    "databases": ["PostgreSQL", "MySQL", "MongoDB", "Redis", "ACID Transactions", "Schema Design"],
-    "devops": ["Docker", "Git", "GitHub Actions", "Swagger / OpenAPI", "Linux/Bash", "Postman", "Vercel"],
-    "security": ["JWT Authentication & Authorization", "Role-Based Access Control (RBAC)", "Bcrypt Hashing"]
+    "agentic_ai": [
+      "Agentic AI Workflows",
+      "Multi-Agent Systems",
+      "Tool & Function Calling",
+      "RAG (Retrieval-Augmented Generation)",
+      "Prompt Engineering",
+      "LangChain",
+      "LangGraph",
+      "Gemini API",
+      "OpenAI API",
+      "Context & Memory Management"
+    ],
+    "languages": ["Python", "Java", "JavaScript (ES6+)", "SQL"],
+    "backend": ["FastAPI", "Node.js", "Express.js", "Spring Boot", "RESTful APIs", "API Integration", "JWT Authentication"],
+    "frontend_databases": ["React.js", "Next.js", "HTML5", "CSS3", "PostgreSQL", "MySQL", "Vector Databases (FAISS, ChromaDB)"],
+    "tools_concepts": ["Docker", "Git", "GitHub", "Postman", "Swagger / OpenAPI", "OOP", "Data Structures", "CRUD", "Workflow Automation"]
   },
   "experience": {
-    "role": "AI Developer Intern",
-    "company": "Good Health 24/7 (KinGuard)",
+    "role": "AI Developer",
+    "company": "Good Health 24/7",
     "period": "Aug 2026 - Present",
-    "reporting": "Dr. Kalyan Kalwa",
     "mode": "Remote",
     "bullets": [
-      "Contribute to AI/ML and healthcare application development initiatives for the KinGuard project.",
-      "Work on video-intake workflows, investigate implementation issues and fix errors encountered during development.",
-      "Support application improvements by reviewing project gaps, identifying blockers and working on their resolution.",
-      "Collaborate with the development team and participate in project discussions to review updates and plan next steps.",
-      "Contribute to accessible digital healthcare solutions through feature development, debugging and workflow improvements."
+      "Develop and maintain AI-assisted healthcare application features and backend services in Python and FastAPI.",
+      "Build, debug, and stabilize automated video-intake workflows, fixing runtime errors and handling edge cases.",
+      "Review system gaps, resolve API integration blockers, and improve response reliability across core user flows.",
+      "Collaborate with developers during sprint reviews to test updates, refine prompts, and ship product improvements."
     ]
   },
   "education": [
@@ -39,18 +46,27 @@
       "cgpa": "8.90 / 10"
     },
     {
-      "degree": "PG Diploma in Mobile Computing",
+      "degree": "Post Graduate Diploma in Mobile Computing (PG-DMC)",
       "field": "Advanced Computing & Mobile Systems",
-      "institution": "Centre for Development of Advanced Computing (CDAC)",
-      "period": "Post Graduate",
+      "institution": "Centre for Development of Advanced Computing (C-DAC)",
+      "period": "Aug 2025 - Feb 2026",
       "percentage": "69%"
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Google AI / Generative AI Certification",
+      "issuer": "Google"
     },
     {
-      "degree": "AI Tools & Claude Workshop",
-      "field": "AI Workplace Productivity & Prompt Engineering",
-      "institution": "be10X",
-      "period": "Nov 2026",
-      "status": "Verified Certificate"
+      "title": "Post Graduate Diploma in Mobile Computing (PG-DMC)",
+      "issuer": "C-DAC",
+      "period": "Aug 2025 - Feb 2026"
+    },
+    {
+      "title": "AI Tools & Claude Workshop",
+      "issuer": "be10X",
+      "period": "Nov 2026"
     }
   ]
 }

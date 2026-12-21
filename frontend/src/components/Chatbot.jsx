@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useEffect, useRef } from 'react';
 
 export default function Chatbot({ profile, projects = [], experience, education = [], stats = [] }) {
@@ -11,7 +13,7 @@ export default function Chatbot({ profile, projects = [], experience, education 
   const quickPrompts = [
     { label: "📞 How to Contact / Hire?", query: "How can I contact or hire Pranjal?" },
     { label: "🤖 AI & LLM Skills", query: "What are your AI and LLM developer skills?" },
-    { label: "💼 KinGuard Experience", query: "Tell me about your experience at Good Health 24/7 (KinGuard)" },
+    { label: "💼 Good Health 24/7 Experience", query: "Tell me about your experience at Good Health 24/7" },
     { label: "🚀 Top Projects", query: "What projects have you built?" },
     { label: "🎓 be10X Certification", query: "Tell me about your be10X AI Tools certification" },
     { label: "👋 Who is Pranjal?", query: "Who is Pranjal Chirmade?" }
@@ -21,7 +23,7 @@ export default function Chatbot({ profile, projects = [], experience, education 
     {
       id: 1,
       sender: 'bot',
-      text: "Hi there! 👋 I am **Pranjal's AI Assistant**.\n\nAsk me anything about his **AI/LLM developer skills**, **KinGuard experience**, **projects**, **be10X AI certification**, or how to **contact & hire him directly**!",
+      text: "Hi there! 👋 I am **Pranjal's AI Assistant**.\n\nAsk me anything about his **Agentic AI & LLM skills**, **Good Health 24/7 experience**, **projects**, **Google AI & C-DAC certifications**, or how to **contact & hire him directly**!",
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       showQuickChips: true,
       isContact: false
@@ -105,7 +107,7 @@ export default function Chatbot({ profile, projects = [], experience, education 
     // 3. AI & LLM Skills Intent
     if (q.includes('ai') || q.includes('llm') || q.includes('prompt') || q.includes('agent') || q.includes('gemini') || q.includes('claude') || q.includes('gpt') || q.includes('machine learning') || q.includes('ml')) {
       return {
-        text: `🤖 **Pranjal's AI & LLM Capabilities**:\n\n• **LLM & Agents**: Solid understanding of LLM fundamentals, prompt engineering, zero/few-shot reasoning, and autonomous AI-agent workflows.\n• **APIs & Tool Calling**: Hands-on experience with Gemini API (working knowledge), FastMCP server integration for clinical tools, and REST API orchestration.\n• **KinGuard Healthcare Workflows**: Implemented and debugged video-intake pipelines and AI decision-support algorithms for early preventive screening.\n• **Python & Frameworks**: Python 3.12, FastAPI async microservices, Scikit-Learn, Pandas, and Dockerized microservice deployments.\n• **Certified**: Completed the **be10X AI Tools & Claude Workshop** for high-efficiency AI development.`,
+        text: `🤖 **Pranjal's AI & LLM Capabilities**:\n\n• **LLM & Agents**: Solid understanding of LLM fundamentals, prompt engineering, zero/few-shot reasoning, and autonomous AI-agent workflows.\n• **APIs & Tool Calling**: Hands-on experience with Gemini API (working knowledge), FastMCP server integration for clinical tools, and REST API orchestration.\n• **Healthcare AI Workflows**: Implemented and debugged automated video-intake pipelines and AI-assisted healthcare services in Python & FastAPI.\n• **Python & Frameworks**: Python 3.12, FastAPI async microservices, Scikit-Learn, Pandas, and Dockerized microservice deployments.\n• **Certified**: Completed the **be10X AI Tools & Claude Workshop** for high-efficiency AI development.`,
         isContact: false,
         showQuickChips: true
       };
@@ -114,7 +116,7 @@ export default function Chatbot({ profile, projects = [], experience, education 
     // 4. Experience / KinGuard / Good Health 24/7 Intent
     if (q.includes('kinguard') || q.includes('good health') || q.includes('experience') || q.includes('intern') || q.includes('work') || q.includes('current role')) {
       return {
-        text: `💼 **Professional Experience**:\n\n**AI Developer Intern** @ **Good Health 24/7 (KinGuard)**\n*Aug 2026 – Present | Remote | Reporting to Dr. Kalyan Kalwa*\n\n• **AI/ML Healthcare Initiatives**: Contributing to core KinGuard initiatives designed for preventive screening and patient telemetry.\n• **Video-Intake Workflows**: Developing and debugging video-intake pipelines, resolving implementation blockers, and fixing runtime issues.\n• **API Integration**: Integrating robust FastAPI backend endpoints with responsive mobile interfaces.\n• **Collaboration**: Working closely with cross-functional healthcare product teams to improve application features and system performance.`,
+        text: `💼 **Professional Experience**:\n\n**AI Developer** @ **Good Health 24/7**\n*Aug 2026 – Present | Remote*\n\n• **AI Healthcare Features**: Developing and maintaining AI-assisted healthcare application features and backend services in Python and FastAPI.\n• **Video-Intake Workflows**: Building, debugging, and stabilizing automated video-intake workflows, fixing runtime errors and handling edge cases.\n• **API Reliability**: Reviewing system gaps, resolving API integration blockers, and improving response reliability across core user flows.\n• **Sprint Collaboration**: Collaborating with developers during sprint reviews to test updates, refine prompts, and ship product improvements.`,
         isContact: false,
         showQuickChips: true
       };
@@ -150,7 +152,7 @@ export default function Chatbot({ profile, projects = [], experience, education 
     // 8. Who is Pranjal / Bio
     if (q.includes('who') || q.includes('about') || q.includes('pranjal') || q.includes('intro') || q.includes('summary')) {
       return {
-        text: `👋 **About Pranjal Chirmade**:\n\nPranjal is an **AI Developer and Full-Stack Developer** based in Pune, India. He holds a **B.E. in Computer Science (8.90 CGPA Distinction)** and a **PG Diploma from C-DAC**.\n\nHe is currently working as an AI Developer Intern at **Good Health 24/7 (KinGuard)**, building intelligent healthcare workflows, video-intake pipelines, and high-performance backend systems with Python, FastAPI, React, and modern LLM frameworks.\n\nHe is fluent in **English, Hindi, and Marathi** and is available for full-time opportunities!`,
+        text: `👋 **About Pranjal Chirmade**:\n\nPranjal is an **AI Developer and Full-Stack Developer** based in Pune, India. He holds a **B.E. in Computer Science (8.90 CGPA Distinction)** and a **PG Diploma from C-DAC**.\n\nHe is currently working as an **AI Developer** at **Good Health 24/7**, building AI-assisted healthcare features, automated video-intake pipelines, and high-performance backend systems with Python, FastAPI, LangChain, LangGraph, React/Next.js, and PostgreSQL.\n\nHe is fluent in **English, Hindi, and Marathi** and is available for full-time opportunities!`,
         isContact: false,
         showQuickChips: true
       };
@@ -159,7 +161,7 @@ export default function Chatbot({ profile, projects = [], experience, education 
     // 9. Greeting / Casual
     if (q.includes('hi') || q.includes('hello') || q.includes('hey') || q.includes('namaste') || q.includes('kaise') || q.includes('kya haal')) {
       return {
-        text: `Hello! Great to meet you! 😊 I can answer any questions about Pranjal's **AI developer skills**, **KinGuard healthcare experience**, **projects**, or provide **instant contact details** so you can connect with him. What would you like to explore?`,
+        text: `Hello! Great to meet you! 😊 I can answer any questions about Pranjal's **Agentic AI developer skills**, **Good Health 24/7 experience**, **projects**, or provide **instant contact details** so you can connect with him. What would you like to explore?`,
         isContact: false,
         showQuickChips: true
       };
@@ -167,7 +169,7 @@ export default function Chatbot({ profile, projects = [], experience, education 
 
     // Default Fallback
     return {
-      text: `Thanks for asking! I can help you with details about:\n\n• **AI Developer & LLM Skills** (FastAPI, Prompt Engineering, Agents, Gemini API)\n• **Work at Good Health 24/7 / KinGuard** (video-intake workflows & healthcare AI)\n• **9 Featured GitHub Projects** (DrGodly, Mindspace, SteadyAI, etc.)\n• **be10X AI Tools Certification & C-DAC / NMU Education**\n• **Contact & Hiring Information**\n\nFeel free to choose a topic or ask anything specific!`,
+      text: `Thanks for asking! I can help you with details about:\n\n• **AI Developer & LLM Skills** (FastAPI, Prompt Engineering, Agents, Gemini API)\n• **Work at Good Health 24/7** (Python/FastAPI & automated video-intake workflows)\n• **9 Featured GitHub Projects** (DrGodly, Mindspace, SteadyAI, etc.)\n• **be10X AI Tools Certification & C-DAC / NMU Education**\n• **Contact & Hiring Information**\n\nFeel free to choose a topic or ask anything specific!`,
       isContact: false,
       showQuickChips: true
     };

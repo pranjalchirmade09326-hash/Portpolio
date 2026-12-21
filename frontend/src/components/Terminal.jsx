@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useRef, useEffect } from 'react';
 
 const commands = {
@@ -64,7 +66,7 @@ const commands = {
      URL: https://github.com/pranjalchirmade09326-hash/Shopease`,
 
   experience: `=== Professional Experience ===
-  - Software Engineer Intern (AI/ML) @ Good Health 24/7 (KinGuard)
+  - AI Developer @ Good Health 24/7 (Remote)
     Duration: Aug 2026 - Present | Mode: Remote
     Reporting to: Dr. Kalyan Kalwa
     Key Focus: Digital healthcare solutions, early disease risk prediction, feature engineering.`,

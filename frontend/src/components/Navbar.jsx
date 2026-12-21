@@ -1,65 +1,190 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
 
-export default function Navbar({ profile, theme, toggleTheme }) {
-  const [scrolled, setScrolled] = useState(false);
+export default function Navbar({ profile, projects = [], theme, toggleTheme }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [cmdOpen, setCmdOpen] = useState(false);
+  const [query, setQuery] = useState('');
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
+    const onKeyDown = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCmdOpen((prev) => !prev);
+      } else if (e.key === 'Escape') {
+        setCmdOpen(false);
+      }
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  const navItems = [
+    { label: 'About', href: '#story' },
+    { label: 'Experience', href: '#experience' },
+    { label: 'Portfolio', href: '#projects' },
+    { label: 'Skills', href: '#skills' },
+    { label: 'Education', href: '#education' },
+    { label: 'Contact', href: '#contact' },
+  ];
+
+  const commandItems = [
+    ...navItems.map((item) => ({
+      title: `Go to ${item.label}`,
+      meta: 'Section',
+      action: () => {
+        window.location.hash = item.href;
+        setCmdOpen(false);
+      },
+    })),
+    ...projects.map((p) => ({
+      title: p.title,
+      meta: p.type || 'Project',
+      action: () => {
+        window.location.hash = '#projects';
+        setCmdOpen(false);
+      },
+    })),
+    {
+      title: 'Open AI Assistant',
+      meta: 'Action',
+      action: () => {
+        setCmdOpen(false);
+        window.dispatchEvent(new CustomEvent('open-chatbot'));
+      },
+    },
+    {
+      title: 'Toggle Light / Dark Theme',
+      meta: 'Action',
+      action: () => {
+        toggleTheme();
+        setCmdOpen(false);
+      },
+    },
+    {
+      title: 'View GitHub Profile',
+      meta: 'External',
+      action: () => {
+        window.open(profile.githubUrl, '_blank', 'noopener,noreferrer');
+        setCmdOpen(false);
+      },
+    },
+    {
+      title: 'View LinkedIn Profile',
+      meta: 'External',
+      action: () => {
+        window.open(profile.linkedinUrl, '_blank', 'noopener,noreferrer');
+        setCmdOpen(false);
+      },
+    },
+  ];
+
+  const filteredCommands = commandItems.filter(
+    (item) =>
+      item.title.toLowerCase().includes(query.toLowerCase()) ||
+      item.meta.toLowerCase().includes(query.toLowerCase())
+  );
+
   return (
-    <header className={`navbar ${scrolled ? 'scrolled' : ''}`} id="navbar">
-      <div className="nav-container">
-        <a href="#hero" className="brand-logo">
-          <span className="brand-badge">PC</span>
-          <span className="brand-text">PRANJAL <span>CHIRMADE</span></span>
-        </a>
+    <>
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
+      <header className="navbar" id="navbar">
+        <div className="nav-container">
+          <a href="#hero" className="brand-logo">
+            <span className="brand-dot" aria-hidden="true"></span>
+            <span>Pranjal Chirmade</span>
+          </a>
 
-        <nav className={`nav-links ${mobileOpen ? 'active' : ''}`} id="navLinks">
-          <a href="#hero" className="nav-item" onClick={() => setMobileOpen(false)}>Home</a>
-          <a href="#story" className="nav-item" onClick={() => setMobileOpen(false)}>My Story</a>
-          <a href="#experience" className="nav-item" onClick={() => setMobileOpen(false)}>Experience</a>
-          <a href="#projects" className="nav-item" onClick={() => setMobileOpen(false)}>Projects</a>
-          <a href="#skills" className="nav-item" onClick={() => setMobileOpen(false)}>Skills</a>
-          <a href="#education" className="nav-item" onClick={() => setMobileOpen(false)}>Education</a>
-          <a href="#hero" className="nav-item" onClick={(e) => { e.preventDefault(); setMobileOpen(false); window.dispatchEvent(new CustomEvent('open-chatbot')); }}>AI Chatbot</a>
-        </nav>
+          <div className="nav-right">
+            <nav className={`nav-links ${mobileOpen ? 'active' : ''}`} id="navLinks">
+              {navItems.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="nav-item"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
 
-        <div className="nav-actions">
-          <button 
-            className="btn-theme-toggle" 
-            onClick={toggleTheme} 
-            title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            aria-label="Toggle color theme"
-          >
-            <i className={theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon'}></i>
-          </button>
-          <a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer" className="nav-icon-link nav-linkedin" title="LinkedIn Profile">
-            <i className="fab fa-linkedin-in"></i>
-          </a>
-          <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer" className="nav-icon-link nav-github" title="GitHub Profile">
-            <i className="fab fa-github"></i>
-          </a>
-          <a href={`mailto:${profile.email}`} className="btn-nav-cta">
-            <span>Hire Me</span>
-            <i className="fas fa-arrow-right"></i>
-          </a>
-          <button 
-            className={`mobile-toggle ${mobileOpen ? 'active' : ''}`} 
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle navigation"
-          >
-            <span className="bar"></span>
-            <span className="bar"></span>
-            <span className="bar"></span>
-          </button>
+            <button
+              type="button"
+              className="cmd-trigger"
+              onClick={() => {
+                setQuery('');
+                setCmdOpen(true);
+              }}
+              aria-label="Open search command palette"
+            >
+              <i className="fas fa-search" style={{ fontSize: '0.75rem' }}></i>
+              <span className="cmd-label">Search</span>
+              <kbd className="cmd-kbd">⌘K</kbd>
+            </button>
+
+            <button
+              type="button"
+              className="btn-theme-toggle"
+              onClick={toggleTheme}
+              title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              aria-label="Toggle color theme"
+            >
+              <i className={theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon'}></i>
+            </button>
+
+            <button
+              type="button"
+              className="mobile-toggle"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              aria-label="Toggle navigation"
+            >
+              <i className={mobileOpen ? 'fas fa-times' : 'fas fa-bars'}></i>
+            </button>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+
+      {cmdOpen && (
+        <div className="modal-backdrop" onClick={() => setCmdOpen(false)}>
+          <div className="cmd-dialog" onClick={(e) => e.stopPropagation()}>
+            <div className="cmd-input-row">
+              <i className="fas fa-search" style={{ color: 'var(--text-muted)' }}></i>
+              <input
+                type="text"
+                className="cmd-input"
+                placeholder="Search sections, projects, or actions..."
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                autoFocus
+              />
+              <kbd className="cmd-kbd">ESC</kbd>
+            </div>
+            <div className="cmd-list">
+              {filteredCommands.length === 0 ? (
+                <div style={{ padding: '16px', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+                  No matching commands found.
+                </div>
+              ) : (
+                filteredCommands.map((item, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    className="cmd-item"
+                    onClick={item.action}
+                  >
+                    <span>{item.title}</span>
+                    <span className="cmd-kbd">{item.meta}</span>
+                  </button>
+                ))
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

@@ -1,5 +1,51 @@
 [
   {
+    "id": "pha",
+    "title": "Personal Health Assistant (PHA)",
+    "category": "aiml",
+    "visibility": "public",
+    "type": "Agentic AI Healthcare Assistant",
+    "tagline": "Multi-Turn AI Health Assistant with Structured LLM Prompts & Guardrails",
+    "description": "Built an AI health assistant that collects user symptoms, answers health queries, and generates clear summaries using structured LLM prompts, backed by FastAPI and PostgreSQL.",
+    "githubUrl": "https://github.com/pranjalchirmade09326-hash",
+    "features": [
+      "Collects user symptoms, answers health queries, and generates clear summaries using structured LLM prompts",
+      "Integrated FastAPI endpoints with PostgreSQL storage and input validation to maintain context across multi-turn conversations",
+      "Added prompt guardrails and fallback responses to keep guidance accurate and prevent off-topic outputs"
+    ],
+    "techStack": ["Python", "FastAPI", "Gemini API", "PostgreSQL", "React.js"]
+  },
+  {
+    "id": "workflow-agent",
+    "title": "AI Task & Workflow Automation Agent",
+    "category": "aiml",
+    "visibility": "public",
+    "type": "Tool-Calling AI Agent",
+    "tagline": "Sequential Multi-Step Task Decomposition & Automated API Execution",
+    "description": "Created a tool-calling AI agent that breaks down user requests into sequential steps and executes external API calls automatically with structured JSON parsing and retry logic.",
+    "githubUrl": "https://github.com/pranjalchirmade09326-hash",
+    "features": [
+      "Tool-calling AI agent that breaks down user requests into sequential steps and executes external API calls automatically",
+      "Implemented structured JSON output parsing, retry logic, and step-by-step execution logs for reliable debugging"
+    ],
+    "techStack": ["Python", "FastAPI", "LangChain", "Gemini API", "REST APIs"]
+  },
+  {
+    "id": "rag-qa-agent",
+    "title": "Multi-Document RAG Q&A Assistant Agent",
+    "category": "aiml",
+    "visibility": "public",
+    "type": "Retrieval-Augmented Generation (RAG) Agent",
+    "tagline": "Source-Grounded PDF Q&A Agent with FAISS Vector Search & Memory",
+    "description": "Built a document Q&A agent using text chunking, vector embeddings, and FAISS similarity search to answer questions from uploaded PDFs with conversation memory and hallucination checks.",
+    "githubUrl": "https://github.com/pranjalchirmade09326-hash",
+    "features": [
+      "Document Q&A agent using text chunking, vector embeddings, and similarity search to answer questions from uploaded PDFs",
+      "Added conversation memory and source-grounded response checks to minimize hallucinations and improve answer accuracy"
+    ],
+    "techStack": ["Python", "LangGraph", "FAISS", "FastAPI", "Gemini API"]
+  },
+  {
     "id": "drgodly",
     "title": "DrGodly Telemedicine & Clinical OS",
     "category": "aiml",
